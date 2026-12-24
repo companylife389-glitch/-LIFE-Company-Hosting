@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="theme-color" content="#000000"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LIFE Company Hosting</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet"><style>
+:root{color-scheme:dark;--ink:#f5f7ff;--paper:#000;--card:#0d0d12;--btn:#17171f;--line:#2a2a38;--mute:#9a9ab0;--cyan:#22e4ff;--pink:#ff3d9a;--lime:#b6ff3c;--amber:#ffb020;--violet:#8b5cff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(700px 500px at 100% 25%,#8b5cff33,#0000 70%),radial-gradient(700px 500px at 0 75%,#ff3d9a26,#0000 70%),radial-gradient(600px 400px at 50% 110%,#22e4ff22,#0000 70%),var(--paper);background-attachment:fixed;color:var(--ink);font:14px/1.6 'IBM Plex Sans Arabic',Tahoma,sans-serif}
+.hero{background:#000;position:relative}.hero img{display:block;width:100%;max-width:900px;margin:auto;-webkit-mask-image:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000);mask-image:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000)}.hero:after{content:'';position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink),var(--amber),var(--lime))}
+.intro{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:16px 20px 0}h1{font-size:26px;margin:0;margin-inline-end:auto;background:linear-gradient(90deg,var(--pink),var(--amber),var(--lime),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}#conn{color:var(--lime)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px 20px 0}.stats div{--c:var(--cyan);background:var(--card);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:14px;padding:10px 14px;color:var(--mute)}.stats div:nth-child(2){--c:var(--pink)}.stats div:nth-child(3){--c:var(--lime)}.stats b{display:block;font-size:26px;color:var(--c)}
+button,.btn,select,input{font:inherit;color:var(--ink);background:var(--btn);border:1px solid var(--line);border-radius:10px;padding:7px 13px;cursor:pointer;transition:border-color .15s,box-shadow .15s}button:hover,.btn:hover{border-color:var(--cyan);box-shadow:0 0 14px #22e4ff55}:focus-visible{outline:2px solid var(--cyan)}
+.main{background:linear-gradient(90deg,var(--violet),var(--pink));border-color:transparent;color:#000;font-weight:700}.danger{color:#ff6b6b;border-color:#ff6b6b66}
+#login{border-color:var(--amber);color:var(--amber)}#wa{border-color:#25d36699;color:#4cf58a}#open,#live{border-color:#22e4ff88;color:var(--cyan)}#ren,#hist{border-color:#8b5cffaa;color:#c2a8ff}#qr,#down,#copy{border-color:#ffb02088;color:var(--amber)}#full,#rotate{border-color:#ff3d9a88;color:#ff84bf}
+main{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px;padding:16px 20px 80px}aside,section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;align-self:start}aside{display:flex;flex-direction:column;gap:8px}.tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+[data-t]{border-inline-start:4px solid var(--amber)}[data-t=co]{border-inline-start-color:var(--lime)}[data-t=sale]{border-inline-start-color:var(--pink)}
+#list,#vers{display:flex;flex-direction:column;max-height:340px;overflow:auto;background:#060609;border:1px solid var(--line);border-radius:10px}#list button,#vers button{border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:start;flex:none}#list small{display:block;color:var(--mute)}#list .on{background:linear-gradient(270deg,#8b5cff55,#0000);box-shadow:inset -4px 0 var(--pink)}
+.drop{border:2px dashed var(--violet);border-radius:12px;padding:16px;text-align:center;color:#c2a8ff;background:#8b5cff14}
+.bar{background:var(--btn);border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;padding:6px 12px}#url{display:block;direction:ltr;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--cyan)}
+#stage{height:75vh;position:relative;overflow:hidden;background:#000;border:1px solid var(--line)}#stage.sized{background:#1a1a24}#stage.max{position:fixed;inset:0;z-index:9;height:auto}
+iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;background:#fff;color-scheme:light;transform-origin:0 0}#exit{position:absolute;top:8px;left:8px;display:none;z-index:2}#stage:fullscreen #exit,#stage.max #exit{display:block}
+#mark{position:fixed;bottom:16px;left:16px;z-index:10;background:var(--amber);border-color:transparent;color:#000;font-weight:700;box-shadow:0 0 18px #ffb02066}#mark.on{background:var(--pink)}
+#status:not(:empty){position:fixed;bottom:16px;left:50%;transform:translateX(-50%);max-width:70vw;background:var(--lime);color:#000;font-weight:700;padding:8px 16px;border-radius:99px;z-index:20}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--violet);border-radius:14px;width:min(720px,94vw);text-align:center}dialog::backdrop{background:#000c}textarea{width:100%;height:55vh;direction:ltr;font:13px/1.5 monospace;background:#000;color:var(--ink);border:1px solid var(--line);border-radius:8px}#qrbox{display:inline-block;padding:10px;background:#fff}
+body.view{background:#000}body.view .hero,body.view .intro,body.view .stats,body.view aside,body.view .tools,body.view .bar{display:none}body.view main{display:block;padding:0}body.view section{padding:0;border:0;border-radius:0}body.view #stage{height:100vh;height:100dvh;border:0}
+@media(max-width:720px){main{grid-template-columns:minmax(0,1fr);padding:12px 10px 80px}.intro,.stats{padding-inline:10px}.stats{gap:6px}}
+</style></head><body>
+<div class="hero"><img src="hero.jpg" alt="LIFE Company Hosting"></div>
+<div class="intro"><h1>استضافة LIFE Company</h1><span id="conn"></span><span id="status" role="status"></span><button id="login">دخول صاحب الموقع</button></div>
+<div class="stats"><div><b id="n">0</b>مواقع</div><div><b id="sz">0</b>مساحة مستخدمة</div><div><b id="hits">0</b>زيارة</div></div><main><aside><button class="main" id="new">موقع جديد</button><input id="q" type="search" placeholder="دوّر على موقع"><div id="list"></div>
+<div class="drop">اسحب ملفات مشروعك وسيبها هنا</div>
+<label class="btn">ارفع ملفات<input id="files" type="file" multiple hidden></label><label class="btn">ارفع فولدر<input id="folder" type="file" webkitdirectory hidden></label><button id="paste">الصق كود وانشر</button><button data-t="soon">قالب «قريباً»</button><button data-t="co">قالب تعريف الشركة</button><button data-t="sale">قالب عروض</button></aside>
+<section><div class="tools"><button id="fs" class="main">الملفات والتعديل</button><button id="ren">غيّر الاسم</button><button id="hist">النسخ القديمة</button><button id="wa">ابعته واتساب</button><button id="del" class="danger">امسح الموقع</button><button id="open">افتح الموقع</button><button id="live">انسخ لينك الموقع</button><button id="qr">افتحه على الموبايل</button><button id="down">نزّل نسخة</button><button id="copy">انسخ لينك اللوحة</button>
+<select id="size" aria-label="مقاس الشاشة"><option value="">كامل</option><option value="390x844">موبايل</option><option value="820x1180">تابلت</option><option value="1366x768">لابتوب</option><option value="1920x1080">شاشة كبيرة</option></select><button id="rotate">لف الشاشة</button><button id="full">ملء الشاشة</button></div>
+<div class="bar"><span id="url"></span></div><div id="stage"><iframe id="screen" title="الموقع المباشر" sandbox="allow-scripts allow-forms allow-popups" allow="fullscreen"></iframe><button id="exit">خروج</button></div></section></main><button id="mark">اكتب تعليق</button>
+<dialog id="codedlg"><textarea id="code" aria-label="كود HTML" placeholder="&lt;h1&gt;Hello&lt;/h1&gt;"></textarea><form method="dialog"><button type="button" class="main" id="publish">انشر على الموقع المختار</button> <button>إلغاء</button></form></dialog>
+<dialog id="histdlg"><div id="vers"></div><form method="dialog"><button>إغلاق</button></form></dialog><dialog id="qrdlg"><div id="qrbox"></div><form method="dialog"><button>إغلاق</button></form></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const API='https://br-autumn-dust-bhi6sdyt-showcase.compute.c-10.eu-central-1.aws.neon.tech/';
+const $=s=>document.querySelector(s), say=t=>{$('#status').textContent=t;clearTimeout(window.tm);window.tm=setTimeout(()=>$('#status').textContent='',4000)};
+const view=new URLSearchParams(location.search).has('view');let counted=0,all=[];
+let key='',seen='',busy=false;try{key=localStorage.lcKey||''}catch{}
+const api=async(method='GET',id=0,body)=>{const r=await fetch(API+'?id='+id,{method,body,headers:key?{'x-key':key}:{}});if(!r.ok)throw new Error(r.status===401?'لازم تدخل بمفتاح صاحب الموقع':'السيرفر مش رادد');return r.json()};
+const PIN=`<script>(()=>{let on=0,L=[];const box=document.createElement('div'),R=document.documentElement;
+const draw=()=>box.replaceChildren(...L.map(([k,n],i)=>{const d=document.createElement('button');d.textContent=i+1;d.style.cssText='position:absolute;z-index:2147483647;width:30px;height:30px;border-radius:50% 50% 50% 0;border:2px solid #fff;background:#d92d20;color:#fff;transform:translateY(-100%);left:'+n.x*R.scrollWidth+'px;top:'+n.y*R.scrollHeight+'px';d.onclick=()=>parent.postMessage({pin:k},'*');return d}));
+addEventListener('message',e=>{if(e.source!==parent||!e.data.notes)return;on=e.data.on;L=Object.entries(e.data.notes);R.append(box);R.style.cursor=on?'crosshair':'';draw()});addEventListener('resize',draw);
+addEventListener('click',e=>{if(!on||box.contains(e.target))return;e.preventDefault();e.stopPropagation();parent.postMessage({at:{x:e.pageX/R.scrollWidth,y:e.pageY/R.scrollHeight}},'*')},true);
+parent.postMessage({ready:1},'*')})()<\/script>`;
+let last='',notes={},nv='',marking=false,editing='';
+const show=html=>{last=html||'';$('#screen').srcdoc=(html||'<body style="background:#000;color:#22e4ff"><p dir="rtl" style="font:20px Tahoma;text-align:center;margin-top:20vh">ارفع مشروعك وهيظهر هنا</p>')+PIN};
+let current=Number(new URLSearchParams(location.search).get('p'))||0;
+async function load(){if(busy)return;busy=true;try{const data=await api();if(!data.some(x=>x.id===current))current=data.at(-1)?.id;
+ const sig=JSON.stringify([current,data]);if(sig!==seen){const row=data.find(x=>x.id===current),ver=row&&row.id+row.updated_at;
+  if(ver!==$('#screen').dataset.v){show((await api('GET',current+(view&&!counted?(counted=1,'&hit'):''))).html);$('#screen').dataset.v=ver}
+  draw(data);if(key&&row&&row.nv+current!==nv){nv=row.nv+current;notes=(await api('GET',current+'&meta=notes')).j||{};post()}seen=sig}
+ $('#conn').textContent='مباشر ●'}catch(e){$('#conn').textContent='مش واصل للسيرفر. افتح الموقع من لينك GitHub أو المتصفح، مش من معاينة الشات'}busy=false}
+const pick=id=>{current=id;history.replaceState(0,'','?p='+id);load()};
+$('#new').onclick=async()=>{const name=prompt('اسم المشروع');if(!name)return;try{pick((await api('POST',0,name)).id)}catch(e){say(e.message)}};
+$('#copy').onclick=()=>navigator.clipboard.writeText(location.href).then(()=>say('الرابط اتنسخ'),()=>say(location.href));
+load();setInterval(()=>document.hidden||load(),1500);
+let turned=false;
+function fit(){const f=$('#screen'),st=$('#stage'),v=$('#size').value;st.classList.toggle('sized',!!v);
+ if(!v){f.style.cssText='';return}let[w,h]=v.split('x').map(Number);if(turned)[w,h]=[h,w];
+ const k=Math.min(1,st.clientWidth/w,st.clientHeight/h);f.style.cssText=`width:${w}px;height:${h}px;transform:translate(${(st.clientWidth-w*k)/2}px,0) scale(${k})`}
+$('#size').onchange=fit;$('#rotate').onclick=()=>{turned=!turned;fit()};new ResizeObserver(fit).observe($('#stage'));
+
+const asData=f=>new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
+async function bundle(files){
+ const main=files.has('index.html')?'index.html':[...files.keys()].find(n=>n.endsWith('.html'));
+ if(!main)throw new Error('مفيش ملف HTML');
+ const dir=main.includes('/')?main.slice(0,main.lastIndexOf('/')+1):'';
+ const find=u=>u&&!/^(https?:|data:|\/\/|#)/.test(u)?files.get(dir+decodeURI(u.split(/[?#]/)[0]).replace(/^\.?\//,'')):null;
+ const doc=new DOMParser().parseFromString(await files.get(main).text(),'text/html');
+ for(const l of doc.querySelectorAll('link[rel=stylesheet]')){const f=find(l.getAttribute('href'));if(f){const s=doc.createElement('style');s.textContent=await f.text();l.replaceWith(s)}}
+ for(const s of doc.querySelectorAll('script[src]')){const f=find(s.getAttribute('src'));if(!f)continue;s.removeAttribute('src');s.textContent=(await f.text()).replace(/<\/script/gi,'<\\/script');if(s.defer)doc.body.append(s)}
+ for(const e of doc.querySelectorAll('img[src],video[src],audio[src],source[src]')){const f=find(e.getAttribute('src'));if(f)e.setAttribute('src',await asData(f))}
+ return '<!doctype html>'+doc.documentElement.outerHTML}
+async function publish(added){const t=Date.now();say('بينشر...');
+ const old=(await api('GET',current+'&meta=files')).j||{},files={};
+ for(const f of added){let n=f.webkitRelativePath?f.webkitRelativePath.replace(/^[^/]+\//,''):f.name;const same=Object.keys(old).filter(k=>k.endsWith('/'+n));if(!(n in old)&&same.length===1)n=same[0];files[n]=await asData(f)}
+ const map=new Map(await Promise.all(Object.entries({...old,...files}).map(async([n,u])=>[n,await(await fetch(u)).blob()])));
+ const html=await bundle(map);if(html.length>2000000)throw new Error('المشروع أكبر من الحد (2 مليون حرف)');
+ if(!(await api('PATCH',current,JSON.stringify({html,files}))).id)throw new Error('المشروع مش موجود');
+ seen='';await load();say('اتنشر في '+((Date.now()-t)/1000).toFixed(1)+' ثانية')}
+async function upload(e){const input=e.target;if(!input.files.length)return;try{await publish([...input.files])}catch(err){say(err.message)}input.value=''}
+$('#files').onchange=$('#folder').onchange=upload;
+const unmax=()=>$('#stage').classList.remove('max');
+$('#full').onclick=()=>{const st=$('#stage'),fallback=()=>st.classList.add('max');st.requestFullscreen?st.requestFullscreen().catch(fallback):fallback()};
+$('#exit').onclick=()=>{unmax();if(document.fullscreenElement)document.exitFullscreen()};
+$('#login').onclick=()=>{key=(prompt('مفتاح صاحب الموقع')||'').trim();try{localStorage.lcKey=key}catch{}seen=nv='';say(key?'المفتاح اتحفظ على الجهاز ده':'خرجت')};
+const link=()=>location.origin+location.pathname+'?p='+current+'&view=1';
+$('#live').onclick=()=>navigator.clipboard.writeText(link()).then(()=>say('لينك الموقع اتنسخ'),()=>say(link()));
+$('#open').onclick=()=>open(link());
+$('#qr').onclick=()=>{const b=$('#qrbox');b.replaceChildren();if(window.QRCode)new QRCode(b,{text:link(),width:180,height:180});$('#qrdlg').showModal()};
+$('#down').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([last],{type:'text/html'}));a.download='site-'+current+'.html';a.click()};
+const send=files=>upload({target:{files,value:''}});
+$('#paste').onclick=()=>{editing='';$('#code').value='';$('#codedlg').showModal()};
+$('#publish').onclick=()=>{const c=$('#code').value;if(c.trim())send([new File([c],editing||'index.html')]);$('#codedlg').close()};
+document.ondragover=e=>e.preventDefault();document.ondrop=e=>{e.preventDefault();if(e.dataTransfer.files.length)send(e.dataTransfer.files)};
+const kb=n=>n>1e6?(n/1e6).toFixed(1)+' MB':Math.ceil(n/1e3)+' KB';
+const el=(t,text)=>Object.assign(document.createElement(t),{textContent:text||''});
+function draw(d){all=d;const sum=k=>d.reduce((t,x)=>t+ +x[k],0);$('#n').textContent=d.length;$('#sz').textContent=kb(sum('size'));$('#hits').textContent=sum('hits');$('#url').textContent=current?link():'';
+ $('#list').replaceChildren(...d.filter(x=>x.name.includes($('#q').value)).map(x=>{const b=el('button');b.className=x.id===current?'on':'';b.append(el('b',x.name),el('small',kb(x.size)+'، '+x.hits+' زيارة'));b.onclick=()=>pick(x.id);return b}))}
+$('#q').oninput=()=>draw(all);
+const act=async(fn,done)=>{try{await fn();seen='';await load();say(done)}catch(e){say(e.message)}};
+$('#ren').onclick=()=>{const n=prompt('الاسم الجديد');if(n)act(()=>api('PATCH',current,JSON.stringify({name:n})),'الاسم اتغيّر')};
+$('#del').onclick=()=>{if(confirm('تمسح الموقع ونسخه القديمة نهائياً؟'))act(()=>api('DELETE',current),'اتمسح')};
+$('#wa').onclick=()=>open('https://wa.me/?text='+encodeURIComponent(link()));
+$('#hist').onclick=async()=>{try{const v=await api('GET',current+'&history');$('#vers').replaceChildren(...v.map(x=>{const b=el('button','رجّع نسخة '+new Date(x.at).toLocaleString('ar-EG')+' ('+kb(x.size)+')');b.onclick=()=>{$('#histdlg').close();act(()=>api('POST',current+'&restore='+x.id),'النسخة رجعت')};return b}));if(!v.length)$('#vers').textContent='مفيش نسخ قديمة لسه';$('#histdlg').showModal()}catch(e){say(e.message)}};
+const T={soon:['قريباً','موقعنا الجديد تحت التجهيز','#142352'],co:['LIFE','أهلاً بيك في شركة LIFE','#0b5d53'],sale:['عروض','تابع أحدث عروضنا','#7a3b12']};
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const[t,d,c]=T[b.dataset.t];if(confirm('تنشر القالب على الموقع المختار؟'))send([new File([`<meta charset="utf-8"><meta name="viewport" content="width=device-width"><body dir="rtl" style="margin:0;min-height:100vh;display:grid;place-content:center;text-align:center;font:20px Tahoma;background:${c};color:#fff"><h1 style="font-size:12vw;margin:0">${t}</h1><p>${d}</p>`],'index.html')])});
+if(view)document.body.classList.add('view');
+const post=()=>$('#screen').contentWindow.postMessage({notes,on:marking},'*');
+const save=async n=>{await api('PATCH',current,JSON.stringify({notes:n}));seen='';await load()};
+addEventListener('message',async e=>{if(e.source!==$('#screen').contentWindow)return;const d=e.data;try{if(d.ready)post();
+ if(d.at&&marking){const t=prompt('التعليق');if(t)await save({[Date.now()]:{...d.at,t}})}
+ if(d.pin&&notes[d.pin]&&confirm(notes[d.pin].t+'\n\nتمسح التعليق؟'))await save({[d.pin]:null})}catch(x){say(x.message)}});
+$('#mark').onclick=()=>{if(!key)return say('ادخل بمفتاح صاحب الموقع الأول');marking=!marking;$('#mark').classList.toggle('on',marking);post()};
+$('#fs').onclick=async()=>{try{const f=(await api('GET',current+'&meta=files')).j||{},names=Object.keys(f).sort();
+ $('#vers').replaceChildren(...names.map(n=>{const b=el('button',n);b.onclick=async()=>{if(!/\.(html?|css|js|json|txt|md|svg)$/i.test(n))return say('بدّله برفع ملف بنفس الاسم');editing=n;$('#code').value=await(await fetch(f[n])).text();$('#histdlg').close();$('#codedlg').showModal()};return b}));
+ if(!names.length)$('#vers').textContent='ارفع ملفات المشروع الأول';$('#histdlg').showModal()}catch(e){say(e.message)}};
+</script></body></html>
