@@ -1,45 +1,67 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="theme-color" content="#0b0e12"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><title>LIFE Company Hosting</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet"><style>
-:root{color-scheme:dark;--ink:#e6e8eb;--paper:#0b0e12;--card:#12161c;--btn:#1a2028;--line:#2a323d;--mute:#9a9ab0;--teal:#6cc4b4;--sand:#e3b87d}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 'IBM Plex Sans Arabic',Tahoma,sans-serif}
-.hero{background:#000;position:relative}.hero img{display:block;width:100%;max-width:900px;margin:auto;-webkit-mask-image:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000);mask-image:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000)}.hero:after{content:'';position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,var(--teal),var(--teal),var(--sand),var(--sand),var(--teal))}
-.intro{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:16px 20px 0}h1{font-size:24px;margin:0;margin-inline-end:auto;color:var(--ink)}#conn{color:var(--teal)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px 20px 0}.stats div{--c:var(--teal);background:var(--card);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:14px;padding:10px 14px;color:var(--mute)}.stats div:nth-child(2){--c:var(--sand)}.stats div:nth-child(3){--c:var(--teal)}.stats b{display:block;font-size:26px;color:var(--c)}
-button,.btn,select,input{font:inherit;color:var(--ink);background:var(--btn);border:1px solid var(--line);border-radius:10px;padding:7px 13px;cursor:pointer;transition:border-color .15s,box-shadow .15s}button:hover,.btn:hover{border-color:var(--teal);box-shadow:0 0 14px #6cc4b433}:focus-visible{outline:2px solid var(--teal)}
-.main{background:var(--teal);border-color:transparent;color:#08110f;font-weight:700}.danger{color:#ff6b6b;border-color:#ff6b6b66}
-#open,#live{border-color:#6cc4b488;color:var(--teal)}
-main{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px;padding:16px 20px 80px}aside,section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;align-self:start}aside{display:flex;flex-direction:column;gap:8px}.tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-#list,#vers{display:flex;flex-direction:column;max-height:340px;overflow:auto;background:#060609;border:1px solid var(--line);border-radius:10px}#list button,#vers button{border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:start;flex:none}#list small{display:block;color:var(--mute)}#list .on{background:linear-gradient(270deg,#6cc4b433,#0000);box-shadow:inset -4px 0 var(--sand)}
-.drop{border:2px dashed var(--teal);border-radius:12px;padding:16px;text-align:center;color:var(--teal);background:#6cc4b40f}
-.bar{background:var(--btn);border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;padding:6px 12px}#url{display:block;direction:ltr;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--teal)}
-#stage{height:75vh;position:relative;overflow:hidden;background:#000;border:1px solid var(--line)}#stage.sized{background:#1a1a24}#stage.max{position:fixed;inset:0;z-index:9;height:auto}
-iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;background:#fff;color-scheme:light;transform-origin:0 0}#exit{position:absolute;top:8px;left:8px;display:none;z-index:2}#stage:fullscreen #exit,#stage.max #exit{display:block}
-#tools2{position:absolute;bottom:12px;left:12px;z-index:3;display:flex;gap:8px}#tools2 button{width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;color:#fff;background:#8886;border:1px solid #fffc;box-shadow:0 1px 6px #0005;font-size:22px}#tools2 button[hidden]{display:none}#tools2 .on{background:#fff9;color:#111}#note{height:180px;direction:rtl;font:16px/1.7 'IBM Plex Sans Arabic',Tahoma,sans-serif}
-#status:not(:empty){position:fixed;bottom:16px;left:50%;transform:translateX(-50%);max-width:70vw;background:var(--teal);color:#000;font-weight:700;padding:8px 16px;border-radius:99px;z-index:20}
-dialog{background:var(--card);color:var(--ink);border:1px solid var(--teal);border-radius:14px;width:min(720px,94vw);text-align:center}dialog::backdrop{background:#000c}textarea{width:100%;height:55vh;direction:ltr;font:13px/1.5 monospace;background:#000;color:var(--ink);border:1px solid var(--line);border-radius:8px}#qrbox{display:inline-block;padding:10px;background:#fff}
-body.view{background:#000}body.view .hero,body.view .intro,body.view .stats,body.view aside,body.view .tools,body.view .bar,body.view #tools2{display:none}body.view main{display:block;padding:0}body.view section{padding:0;border:0;border-radius:0}body.view #stage{height:100vh;height:100dvh;border:0}
-@media(max-width:720px){main{grid-template-columns:minmax(0,1fr);padding:12px 10px 80px}.intro,.stats{padding-inline:10px}.stats{gap:6px}}
-.logo{width:44px;height:44px}
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f1216">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><title>LIFE Company Hosting</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet"><style>
+:root{color-scheme:dark;--bg:#0f1216;--panel:#161b21;--line:#2b333d;--ink:#e4e7ea;--mute:#8e99a6;--teal:#6cc4b4;--sand:#e3b87d;--red:#f07b72}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 'IBM Plex Sans Arabic',system-ui,sans-serif}
+button,.btn,select,input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 12px;cursor:pointer}button:hover,.btn:hover,summary:hover{border-color:var(--mute)}:focus-visible{outline:2px solid var(--teal);outline-offset:1px}[hidden]{display:none!important}
+.go{background:var(--teal);border-color:var(--teal);color:#07110f;font-weight:600}.danger{color:var(--red)}
+.top{display:flex;gap:10px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--line)}.top img{width:28px;height:28px}.top b{font-size:16px;margin-inline-end:auto}#conn{color:var(--mute);font-size:13px}
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:calc(100vh - 53px)}
+aside{border-inline-end:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:10px}.row{display:flex;gap:8px;align-items:center}.row input{flex:1;min-width:0;cursor:text}
+#list{display:flex;flex-direction:column;max-height:60vh;overflow:auto}#list button{background:none;border:0;border-radius:6px;text-align:start;padding:6px 10px;flex:none}#list button:hover{background:var(--panel)}#list .on{background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);font-weight:600}
+#sum{color:var(--mute);font-size:12px;margin-top:auto}
+section{padding:16px 24px 40px;min-width:0}.head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}h1{font-size:22px;font-weight:600;margin:0;margin-inline-end:auto;overflow-wrap:anywhere}
+#url{display:block;direction:ltr;text-align:start;color:var(--mute);font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-bottom:12px}
+details{position:relative}summary{list-style:none;border:1px solid var(--line);border-radius:6px;padding:5px 12px;cursor:pointer;background:var(--panel)}details>div{position:absolute;inset-inline-end:0;top:110%;z-index:8;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px;display:flex;flex-direction:column;min-width:200px;box-shadow:0 8px 24px #0009}details>div button{border:0;text-align:start}details>div button:hover{background:var(--line)}
+.frame{border:1px solid var(--line);border-radius:8px;overflow:hidden}.viewbar{display:flex;gap:8px;justify-content:flex-end;padding:6px;background:var(--panel);border-bottom:1px solid var(--line)}
+#stage{height:65vh;position:relative;overflow:hidden;background:#0b0d10}#stage.sized{background:#232a33}#stage.max{position:fixed;inset:0;z-index:9;height:auto}
+iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;background:#fff;color-scheme:light;transform-origin:0 0}#exit{position:absolute;top:8px;left:8px;display:none;z-index:4}#stage:fullscreen #exit,#stage.max #exit{display:block}
+#tools2{position:absolute;bottom:12px;left:12px;z-index:3;display:flex;gap:8px}#tools2 button{width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;color:#fff;background:#8886;border:1px solid #fffc;box-shadow:0 1px 6px #0005;font-size:22px}#tools2 .on{background:#fff9;color:#111}
+h2{font-size:15px;font-weight:600;margin:28px 0 10px}
+#bar{display:flex;gap:2px;height:8px;border-radius:99px;overflow:hidden;background:var(--line)}#legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:13px}#legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px}#legend>span{display:inline-flex;align-items:center;gap:6px}#legend span span{color:var(--mute);direction:ltr}#legend i{margin:0!important}
+#tree{border:1px solid var(--line);border-radius:8px;overflow:hidden}#tree button,#tree .dir{display:flex;gap:12px;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:8px 12px;text-align:start}#tree button:hover{background:var(--panel)}#tree>:last-child{border:0}#tree bdi{margin-inline-end:auto;overflow-wrap:anywhere}#tree small{color:var(--mute);white-space:nowrap;unicode-bidi:isolate;direction:ltr}#tree .dir{background:var(--panel);font-weight:600}#empty{color:var(--mute);padding:14px}
+.hint{color:var(--mute);font-size:12px;border:1px dashed var(--line);border-radius:6px;padding:10px;text-align:center}
+#status:not(:empty){position:fixed;bottom:16px;left:50%;transform:translateX(-50%);max-width:90vw;background:var(--sand);color:#1b1206;font-weight:600;padding:8px 16px;border-radius:6px;z-index:20}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;width:min(760px,94vw)}dialog::backdrop{background:#000b}dialog form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+textarea{width:100%;height:55vh;direction:ltr;font:13px/1.6 ui-monospace,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px}#note{height:180px;font:16px/1.7 'IBM Plex Sans Arabic',system-ui,sans-serif}
+#vers{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto}#pic{max-width:100%;max-height:55vh;display:block;margin:auto}#qrbox{display:inline-block;background:#fff;padding:10px}
+body.view .top,body.view aside,body.view .head,body.view #url,body.view .viewbar,body.view .repo{display:none}body.view .shell{display:block}body.view section{padding:0}body.view .frame{border:0;border-radius:0}body.view #stage{height:100vh;height:100dvh}
+@media(max-width:760px){.shell{display:block}aside{border:0;border-bottom:1px solid var(--line)}#list{max-height:180px}section{padding:14px 12px 40px}}
 </style></head><body>
-<div class="hero"><img src="hero.jpg" alt="LIFE Company Hosting"></div>
-<div class="intro"><img class="logo" src="logo.svg" alt=""><h1>استضافة LIFE Company</h1><span id="conn"></span><span id="status" role="status"></span></div>
-<div class="stats"><div><b id="n">0</b>مواقع</div><div><b id="sz">0</b>مساحة مستخدمة</div><div><b id="hits">0</b>زيارة</div></div><main><aside><button class="main" id="new">موقع جديد</button><input id="q" type="search" placeholder="دوّر على موقع"><div id="list"></div>
-<div class="drop">اسحب ملفات مشروعك وسيبها هنا</div>
-<label class="btn">ارفع ملفات<input id="files" type="file" multiple hidden></label><label class="btn">ارفع فولدر<input id="folder" type="file" webkitdirectory hidden></label><button id="paste">الصق كود وانشر</button></aside>
-<section><div class="tools"><button id="ren">غيّر الاسم</button><button id="hist">النسخ القديمة</button><button id="wa">ابعته واتساب</button><button id="del" class="danger">امسح الموقع</button><button id="open">افتح الموقع</button><button id="live">انسخ لينك الموقع</button><button id="qr">افتحه على الموبايل</button><button id="down">نزّل نسخة</button><button id="copy">انسخ لينك اللوحة</button>
-<select id="size" aria-label="مقاس الشاشة"><option value="">كامل</option><option value="390x844">موبايل</option><option value="820x1180">تابلت</option><option value="1366x768">لابتوب</option><option value="1920x1080">شاشة كبيرة</option></select><button id="rotate">لف الشاشة</button><button id="full">ملء الشاشة</button></div>
-<div class="bar"><span id="url"></span></div><div id="stage"><iframe id="screen" title="الموقع المباشر" sandbox="allow-scripts allow-forms allow-popups" allow="fullscreen"></iframe><button id="exit">خروج</button><div id="tools2"><button id="pen" aria-label="قلم" title="قلم"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg></button><button id="undo" aria-label="تراجع عن الرسم" title="تراجع عن الرسم" hidden>↶</button></div></div></section></main>
-<dialog id="notedlg"><textarea id="note" aria-label="الملاحظة" placeholder="اكتب ملاحظتك"></textarea><form method="dialog"><button type="button" class="main" id="notesave">احفظ</button> <button type="button" id="notecopy">انسخ</button> <button type="button" class="danger" id="notedel">امسح</button> <button>إغلاق</button></form></dialog>
-<dialog id="codedlg"><textarea id="code" aria-label="كود HTML" placeholder="&lt;h1&gt;Hello&lt;/h1&gt;"></textarea><form method="dialog"><button type="button" class="main" id="publish">انشر على الموقع المختار</button> <button>إلغاء</button></form></dialog>
-<dialog id="histdlg"><div id="vers"></div><form method="dialog"><button>إغلاق</button></form></dialog><dialog id="qrdlg"><div id="qrbox"></div><form method="dialog"><button>إغلاق</button></form></dialog>
+<header class="top"><img src="logo.svg" alt=""><b translate="no">LIFE Company Hosting</b><span id="conn"></span><button id="lang" translate="no">English</button></header>
+<div class="shell"><aside>
+<div class="row"><input id="q" type="search" dir="auto" data-p="search"><button class="go" id="new" data-i="new"></button></div>
+<div id="list"></div>
+<label class="btn" data-i="folder"></label><input id="folder" type="file" webkitdirectory hidden>
+<button id="paste" data-i="paste"></button>
+<div class="hint" data-i="drop"></div>
+<div id="sum"></div></aside>
+<section>
+<div class="head"><h1 id="title" dir="auto"></h1><button class="go" id="up" data-i="upload"></button><input id="files" type="file" multiple hidden><button id="open" data-i="open"></button><button id="live" data-i="live"></button>
+<details id="more"><summary data-i="more"></summary><div><button id="ren" data-i="ren"></button><button id="hist" data-i="hist"></button><button id="wa" data-i="wa"></button><button id="qr" data-i="qr"></button><button id="down" data-i="down"></button><button id="copy" data-i="copy"></button><button id="del" class="danger" data-i="del"></button></div></details></div>
+<span id="url"></span>
+<div class="frame"><div class="viewbar"><select id="size"><option value="" data-i="full"></option><option value="390x844" data-i="mobile"></option><option value="820x1180" data-i="tablet"></option><option value="1366x768" data-i="laptop"></option><option value="1920x1080" data-i="wide"></option></select><button id="rotate" data-i="rotate"></button><button id="full" data-i="fs"></button></div>
+<div id="stage"><iframe id="screen" title="preview" sandbox="allow-scripts allow-forms allow-popups" allow="fullscreen"></iframe><button id="exit" data-i="exit"></button><div id="tools2"><button id="pen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg></button><button id="undo" hidden>↶</button></div></div></div>
+<div class="repo"><h2 data-i="langs"></h2><div id="bar"></div><div id="legend"></div><h2 data-i="map"></h2><div id="tree"></div></div>
+</section></div>
+<dialog id="notedlg"><textarea id="note" dir="auto"></textarea><form method="dialog"><button type="button" class="go" id="notesave" data-i="save"></button><button type="button" id="notecopy" data-i="cp"></button><button type="button" class="danger" id="notedel" data-i="remove"></button><button data-i="close"></button></form></dialog>
+<dialog id="codedlg"><h2 id="fname" dir="ltr" style="margin-top:0"></h2><img id="pic" alt=""><textarea id="code" spellcheck="false"></textarea><form method="dialog"><button type="button" class="go" id="publish" data-i="publish"></button><button type="button" class="danger" id="fdel" data-i="remove"></button><button data-i="close"></button></form></dialog>
+<dialog id="histdlg"><div id="vers"></div><form method="dialog"><button data-i="close"></button></form></dialog><dialog id="qrdlg"><div id="qrbox"></div><form method="dialog"><button data-i="close"></button></form></dialog>
+<span id="status" role="status"></span>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 const API='https://br-autumn-dust-bhi6sdyt-showcase.compute.c-10.eu-central-1.aws.neon.tech/';
-const $=s=>document.querySelector(s), say=t=>{$('#status').textContent=t;clearTimeout(window.tm);window.tm=setTimeout(()=>$('#status').textContent='',4000)};
-const view=new URLSearchParams(location.search).has('view');let counted=0,all=[];
-let seen='',busy=false;
-const api=async(method='GET',id=0,body)=>{const r=await fetch(API+'?id='+id,{method,body});if(!r.ok)throw new Error('السيرفر مش رادد');return r.json()};
+const $=s=>document.querySelector(s),el=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text??''});
+const L={ar:{search:'دوّر على موقع',new:'جديد',folder:'ارفع فولدر',paste:'الصق كود',drop:'اسحب الملفات هنا. الملف اللي بنفس الاسم بيتبدّل بالأحدث',upload:'ارفع ملفات',open:'افتح الموقع',live:'انسخ اللينك',more:'المزيد',ren:'غيّر الاسم',hist:'النسخ القديمة',wa:'ابعته واتساب',qr:'افتحه على الموبايل',down:'نزّل نسخة',copy:'انسخ لينك اللوحة',del:'امسح الموقع',full:'كامل',mobile:'موبايل',tablet:'تابلت',laptop:'لابتوب',wide:'شاشة كبيرة',rotate:'لف الشاشة',fs:'ملء الشاشة',exit:'خروج',langs:'اللغات',map:'خريطة المشروع',save:'احفظ',cp:'انسخ',remove:'امسح',close:'إغلاق',publish:'احفظ وانشر',note:'اكتب ملاحظتك',pen:'قلم',undo:'تراجع عن الرسم',
+online:'متصل',offline:'مفيش اتصال بالسيرفر',busy:'بينشر...',done:'اتنشر',server:'السيرفر مش رادد',nosite:'اعمل موقع جديد الأول',big:'المشروع أكبر من الحد',nohtml:'مفيش ملف HTML',copied:'اتنسخ',name:'اسم المشروع',newname:'الاسم الجديد',askdel:'تمسح الموقع ونسخه القديمة نهائياً؟',askfile:'تمسح الملف ده؟',deleted:'اتمسح',renamed:'الاسم اتغيّر',restored:'النسخة رجعت',restore:'رجّع نسخة',nover:'مفيش نسخ قديمة لسه',nofiles:'مفيش ملفات. ارفع ملفات المشروع عشان تظهر هنا',write:'اكتب الملاحظة الأول',nostroke:'مفيش رسم تمسحه',sites:'مواقع',visits:'زيارة',empty:'ارفع مشروعك وهيظهر هنا',other:'أخرى'},
+en:{search:'Find a site',new:'New',folder:'Upload folder',paste:'Paste code',drop:'Drop files here. A file with the same name is replaced',upload:'Upload files',open:'Open site',live:'Copy link',more:'More',ren:'Rename',hist:'History',wa:'Send on WhatsApp',qr:'Open on phone',down:'Download',copy:'Copy dashboard link',del:'Delete site',full:'Fit',mobile:'Phone',tablet:'Tablet',laptop:'Laptop',wide:'Large screen',rotate:'Rotate',fs:'Full screen',exit:'Exit',langs:'Languages',map:'Project files',save:'Save',cp:'Copy',remove:'Delete',close:'Close',publish:'Save and publish',note:'Write your note',pen:'Pen',undo:'Undo drawing',
+online:'Connected',offline:'Cannot reach the server',busy:'Publishing...',done:'Published',server:'The server did not respond',nosite:'Create a site first',big:'Project is too large',nohtml:'No HTML file',copied:'Copied',name:'Project name',newname:'New name',askdel:'Delete this site and its history for good?',askfile:'Delete this file?',deleted:'Deleted',renamed:'Renamed',restored:'Version restored',restore:'Restore',nover:'No older versions yet',nofiles:'No files yet. Upload your project to see it here',write:'Write the note first',nostroke:'No drawing to undo',sites:'sites',visits:'visits',empty:'Upload your project to see it here',other:'Other'}};
+let lang='ar';try{lang=localStorage.lcLang||(navigator.language.startsWith('ar')?'ar':'en')}catch{}
+const t=k=>L[lang][k];
+const say=m=>{$('#status').textContent=m;clearTimeout(window.tm);window.tm=setTimeout(()=>$('#status').textContent='',4000)};
+const view=new URLSearchParams(location.search).has('view');let counted=0,all=[],seen='',busy=false,files={},nv='',fv='';
+const api=async(method='GET',id=0,body)=>{const r=await fetch(API+'?id='+id,{method,body});if(!r.ok)throw new Error(t('server'));return r.json()};
 const PIN=`<script>(()=>{let mode='',N={},line=null,pts=[];const R=document.documentElement,NS='http://www.w3.org/2000/svg';
 const box=document.createElement('div'),svg=document.createElementNS(NS,'svg');
 svg.style.cssText='position:absolute;top:0;left:0;overflow:hidden;z-index:2147483646;touch-action:none';
@@ -52,78 +74,111 @@ svg.addEventListener('pointermove',e=>{if(!line)return;const q=at(e),z=pts[pts.l
 const end=()=>{if(!line)return;line.remove();line=null;const a=pts[0];if(pts.every(q=>Math.hypot((q[0]-a[0])*W,(q[1]-a[1])*H)<8))parent.postMessage({at:{x:a[0],y:a[1]}},'*');else{path(pts);parent.postMessage({stroke:pts},'*')}};svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
 addEventListener('message',e=>{if(e.source!==parent||!e.data.notes)return;mode=e.data.mode;N=e.data.notes;draw()});addEventListener('resize',draw);
 parent.postMessage({ready:1},'*')})()<\/script>`;
-let last='',notes={},nv='',mode='',editing='';
-const show=html=>{last=html||'';$('#screen').srcdoc=(html||'<body style="background:#000;color:#6cc4b4"><p dir="rtl" style="font:20px Tahoma;text-align:center;margin-top:20vh">ارفع مشروعك وهيظهر هنا</p>')+PIN};
+let last='',notes={},mode='',editing='';
+const show=html=>{last=html||'';$('#screen').srcdoc=(html||'<meta charset="utf-8"><body style="background:#0f1216;color:#8e99a6;font:18px system-ui;text-align:center"><p dir="auto" style="margin-top:20vh">'+t('empty')+'</p>')+PIN};
 let current=Number(new URLSearchParams(location.search).get('p'))||0;
-async function load(){if(busy)return;busy=true;try{const data=await api();if(!data.some(x=>x.id===current))current=data.at(-1)?.id;
- const sig=JSON.stringify([current,data]);if(sig!==seen){const row=data.find(x=>x.id===current),ver=row&&row.id+row.updated_at;
-  if(ver!==$('#screen').dataset.v){show((await api('GET',current+(view&&!counted?(counted=1,'&hit'):''))).html);$('#screen').dataset.v=ver}
-  draw(data);if(!view&&row&&row.nv+current!==nv){nv=row.nv+current;notes=(await api('GET',current+'&meta=notes')).j||{};post()}seen=sig}
- $('#conn').textContent='مباشر ●'}catch(e){$('#conn').textContent='مش واصل للسيرفر. افتح الموقع من لينك GitHub أو المتصفح، مش من معاينة الشات'}busy=false}
+const kb=n=>n>1e6?(n/1e6).toFixed(1)+' MB':Math.ceil(n/1e3)+' KB';
+const link=()=>location.origin+location.pathname+'?p='+current+'&view=1';
+const post=()=>$('#screen').contentWindow.postMessage({notes,mode},'*');
+async function load(){if(busy)return;busy=true;try{const data=await api();if(!data.some(x=>x.id===current))current=data.at(-1)?.id||0;
+ const row=data.find(x=>x.id===current),sig=JSON.stringify([current,data,lang]);if(sig!==seen){const ver=row?row.id+row.updated_at:'none'+lang;
+  if(ver!==$('#screen').dataset.v){show(row?(await api('GET',current+(view&&!counted?(counted=1,'&hit'):''))).html:'');$('#screen').dataset.v=ver}
+  draw(data);
+  if(row&&row.nv+current!==nv){notes=(await api('GET',current+'&meta=notes')).j||{};nv=row.nv+current;post()}else if(!row){notes={}}
+  if(!view&&ver+lang!==fv){files=row?(await api('GET',current+'&meta=files')).j||{}:{};fv=ver+lang;repo()}
+  seen=sig}
+ $('#conn').textContent=t('online')}catch(e){$('#conn').textContent=t('offline')}busy=false}
+const reload=async()=>{seen=fv='';while(busy)await new Promise(r=>setTimeout(r,100));await load()};
 const pick=id=>{current=id;history.replaceState(0,'','?p='+id);load()};
-$('#new').onclick=async()=>{const name=prompt('اسم المشروع');if(!name)return;try{pick((await api('POST',0,name)).id)}catch(e){say(e.message)}};
-$('#copy').onclick=()=>navigator.clipboard.writeText(location.href).then(()=>say('الرابط اتنسخ'),()=>say(location.href));
-load();setInterval(()=>document.hidden||load(),1500);
+function draw(d){all=d;const q=$('#q').value.toLowerCase(),row=d.find(x=>x.id===current);
+ $('#title').textContent=row?row.name:t('nosite');$('#url').textContent=row?link():'';
+ $('#sum').textContent=d.length+' '+t('sites')+' · '+kb(d.reduce((a,x)=>a+ +x.size,0))+' · '+d.reduce((a,x)=>a+ +x.hits,0)+' '+t('visits');
+ $('#list').replaceChildren(...d.filter(x=>x.name.toLowerCase().includes(q)).map(x=>{const b=el('button',x.name);b.dir='auto';b.className=x.id===current?'on':'';b.onclick=()=>pick(x.id);return b}))}
+/* repository view */
+const LANG={html:['HTML','#e34c26'],htm:['HTML','#e34c26'],css:['CSS','#663399'],scss:['SCSS','#c6538c'],js:['JavaScript','#f1e05a'],mjs:['JavaScript','#f1e05a'],cjs:['JavaScript','#f1e05a'],jsx:['JavaScript','#f1e05a'],ts:['TypeScript','#3178c6'],tsx:['TypeScript','#3178c6'],py:['Python','#3572a5'],php:['PHP','#4f5d95'],java:['Java','#b07219'],kt:['Kotlin','#a97bff'],swift:['Swift','#f05138'],dart:['Dart','#00b4ab'],c:['C','#555555'],h:['C','#555555'],cpp:['C++','#f34b7d'],cs:['C#','#178600'],go:['Go','#00add8'],rs:['Rust','#dea584'],rb:['Ruby','#701516'],sql:['SQL','#e38c00'],sh:['Shell','#89e051'],vue:['Vue','#41b883'],svelte:['Svelte','#ff3e00'],lua:['Lua','#000080'],r:['R','#198ce7']};
+const ext=n=>n.split('.').pop().toLowerCase();
+const bytes=u=>{const b=u.slice(u.indexOf(',')+1);return Math.floor(b.length*3/4)-(b.endsWith('==')?2:b.endsWith('=')?1:0)};
+const isText=n=>LANG[ext(n)]||/\.(json|txt|md|svg|xml|yml|yaml|webmanifest|csv|env\.example|gitignore)$/i.test(n);
+function repo(){const sum={};for(const[n,u]of Object.entries(files)){const l=LANG[ext(n)];if(l){sum[l[0]]??=[0,l[1]];sum[l[0]][0]+=bytes(u)}}
+ const total=Object.values(sum).reduce((a,x)=>a+x[0],0)||1,rows=Object.entries(sum).sort((a,b)=>b[1][0]-a[1][0]);
+ $('#bar').replaceChildren(...rows.map(([,[n,c]])=>{const s=el('span');s.style.cssText=`background:${c};width:${n/total*100}%`;return s}));
+ $('#legend').replaceChildren(...rows.map(([k,[n,c]])=>{const s=el('span'),d=el('i');d.style.background=c;s.append(d,k,el('span',(n/total*100).toFixed(1)+'%'));return s}));
+ const names=Object.keys(files).sort((a,b)=>b.includes('/')-a.includes('/')||a.localeCompare(b)),out=[];let dir='';
+ for(const n of names){const i=n.lastIndexOf('/'),d=n.slice(0,i+1);if(d&&d!==dir){const h=el('div',d);h.className='dir';h.dir='ltr';out.push(h)}dir=d;
+  const b=el('button');b.append(el('bdi',n.slice(i+1)),el('small',LANG[ext(n)]?.[0]||t('other')),el('small',kb(bytes(files[n]))));b.onclick=()=>openFile(n);out.push(b)}
+ if(!out.length){const e=el('div',t('nofiles'));e.id='empty';out.push(e)}$('#tree').replaceChildren(...out)}
+const editor=(name,text,pic)=>{editing=name;$('#fname').textContent=name||'index.html';$('#code').value=text;$('#code').hidden=!!pic;$('#publish').hidden=!!pic;$('#pic').hidden=!pic;if(pic)$('#pic').src=pic;$('#fdel').hidden=!name;$('#codedlg').showModal()};
+async function openFile(n){const u=files[n];if(isText(n)&&!n.endsWith('.svg'))return editor(n,await(await fetch(u)).text());
+ editor(n,'',u.replace(/^data:[^;,]*/,'data:'+(n.endsWith('.svg')?'image/svg+xml':ext(n)==='png'?'image/png':'image/jpeg')))}
+/* publishing */
+const asData=f=>new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
+async function bundle(map){
+ const main=map.has('index.html')?'index.html':[...map.keys()].find(n=>/\.html?$/i.test(n));
+ if(!main)return null;
+ const dir=main.includes('/')?main.slice(0,main.lastIndexOf('/')+1):'';
+ const find=u=>u&&!/^(https?:|data:|\/\/|#)/.test(u)?map.get(dir+decodeURI(u.split(/[?#]/)[0]).replace(/^\.?\//,'')):null;
+ const doc=new DOMParser().parseFromString(await map.get(main).text(),'text/html');
+ for(const l of doc.querySelectorAll('link[rel=stylesheet]')){const f=find(l.getAttribute('href'));if(f){const s=doc.createElement('style');s.textContent=await f.text();l.replaceWith(s)}}
+ for(const s of doc.querySelectorAll('script[src]')){const f=find(s.getAttribute('src'));if(!f)continue;s.removeAttribute('src');s.textContent=(await f.text()).replace(/<\/script/gi,'<\\/script');if(s.defer)doc.body.append(s)}
+ for(const e of doc.querySelectorAll('img[src],video[src],audio[src],source[src]')){const f=find(e.getAttribute('src'));if(f){const type=/\.svg$/i.test(e.getAttribute('src'))?'image/svg+xml':f.type;e.setAttribute('src',await asData(new Blob([f],{type})))}}
+ if(!doc.querySelector('meta[charset]')){const m=doc.createElement('meta');m.setAttribute('charset','utf-8');doc.head.prepend(m)}
+ return '<!doctype html>'+doc.documentElement.outerHTML}
+async function publish(added,removed){if(!current)throw new Error(t('nosite'));const id=current;say(t('busy'));
+ const old=(await api('GET',id+'&meta=files')).j||{},patch={};
+ for(const f of added){let n=f.webkitRelativePath?f.webkitRelativePath.replace(/^[^/]+\//,''):f.name;
+  const clean=n.replace(/ ?\(\d+\)(?=\.[^./]+$)/,'');if(clean in old)n=clean;
+  const same=Object.keys(old).filter(k=>k.endsWith('/'+n));if(!(n in old)&&same.length===1)n=same[0];patch[n]=await asData(f)}
+ if(removed)patch[removed]=null;
+ const merged=Object.entries({...old,...patch}).filter(([,u])=>u);
+ const map=new Map(await Promise.all(merged.map(async([n,u])=>[n,await(await fetch(u)).blob()])));
+ const html=await bundle(map);if(html&&html.length>2000000)throw new Error(t('big'));
+ if(!(await api('PATCH',id,JSON.stringify({html,files:patch}))).id)throw new Error(t('nosite'));
+ await reload();say(t('done'))}
+const send=async(list,removed)=>{try{await publish([...list],removed)}catch(e){say(e.message)}};
+$('#files').onchange=$('#folder').onchange=async e=>{if(e.target.files.length)await send(e.target.files);e.target.value=''};
+$('#up').onclick=()=>$('#files').click();$('[data-i=folder]').onclick=()=>$('#folder').click();
+document.ondragover=e=>e.preventDefault();document.ondrop=e=>{e.preventDefault();if(e.dataTransfer.files.length)send(e.dataTransfer.files)};
+$('#paste').onclick=()=>editor('','');
+$('#publish').onclick=()=>{const c=$('#code').value;if(!c.trim())return;$('#codedlg').close();send([new File([c],editing||'index.html')])};
+$('#fdel').onclick=()=>{if(!confirm(t('askfile')))return;$('#codedlg').close();send([],editing)};
+/* site actions */
+const act=async(fn,done)=>{try{await fn();await reload();say(done)}catch(e){say(e.message)}};
+const toClip=v=>navigator.clipboard.writeText(v).then(()=>say(t('copied')),()=>say(v));
+$('#new').onclick=async()=>{const name=prompt(t('name'));if(!name)return;try{pick((await api('POST',0,name)).id)}catch(e){say(e.message)}};
+$('#ren').onclick=()=>{if(!current)return;const n=prompt(t('newname'));if(n)act(()=>api('PATCH',current,JSON.stringify({name:n})),t('renamed'))};
+$('#del').onclick=()=>{if(current&&confirm(t('askdel')))act(()=>api('DELETE',current),t('deleted'))};
+$('#copy').onclick=()=>toClip(location.href);$('#live').onclick=()=>toClip(link());$('#open').onclick=()=>current&&open(link());
+$('#wa').onclick=()=>open('https://wa.me/?text='+encodeURIComponent(link()));
+$('#qr').onclick=()=>{const b=$('#qrbox');b.replaceChildren();if(window.QRCode)new QRCode(b,{text:link(),width:180,height:180});$('#qrdlg').showModal()};
+$('#down').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([last],{type:'text/html;charset=utf-8'}));a.download='site-'+current+'.html';a.click()};
+$('#hist').onclick=async()=>{try{const v=await api('GET',current+'&history');$('#vers').replaceChildren(...v.map(x=>{const b=el('button',t('restore')+' '+new Date(x.at).toLocaleString(lang==='ar'?'ar-EG':'en')+' ('+kb(x.size)+')');b.onclick=()=>{$('#histdlg').close();act(()=>api('POST',current+'&restore='+x.id),t('restored'))};return b}));if(!v.length)$('#vers').textContent=t('nover');$('#histdlg').showModal()}catch(e){say(e.message)}};
+$('#more').onclick=e=>{if(e.target.closest('div button'))$('#more').open=false};
+$('#q').oninput=()=>draw(all);
+/* preview */
 let turned=false;
 function fit(){const f=$('#screen'),st=$('#stage'),v=$('#size').value;st.classList.toggle('sized',!!v);
  if(!v){f.style.cssText='';return}let[w,h]=v.split('x').map(Number);if(turned)[w,h]=[h,w];
  const k=Math.min(1,st.clientWidth/w,st.clientHeight/h);f.style.cssText=`width:${w}px;height:${h}px;transform:translate(${(st.clientWidth-w*k)/2}px,0) scale(${k})`}
 $('#size').onchange=fit;$('#rotate').onclick=()=>{turned=!turned;fit()};new ResizeObserver(fit).observe($('#stage'));
-
-const asData=f=>new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
-async function bundle(files){
- const main=files.has('index.html')?'index.html':[...files.keys()].find(n=>n.endsWith('.html'));
- if(!main)throw new Error('مفيش ملف HTML');
- const dir=main.includes('/')?main.slice(0,main.lastIndexOf('/')+1):'';
- const find=u=>u&&!/^(https?:|data:|\/\/|#)/.test(u)?files.get(dir+decodeURI(u.split(/[?#]/)[0]).replace(/^\.?\//,'')):null;
- const doc=new DOMParser().parseFromString(await files.get(main).text(),'text/html');
- for(const l of doc.querySelectorAll('link[rel=stylesheet]')){const f=find(l.getAttribute('href'));if(f){const s=doc.createElement('style');s.textContent=await f.text();l.replaceWith(s)}}
- for(const s of doc.querySelectorAll('script[src]')){const f=find(s.getAttribute('src'));if(!f)continue;s.removeAttribute('src');s.textContent=(await f.text()).replace(/<\/script/gi,'<\\/script');if(s.defer)doc.body.append(s)}
- for(const e of doc.querySelectorAll('img[src],video[src],audio[src],source[src]')){const f=find(e.getAttribute('src'));if(f)e.setAttribute('src',await asData(f))}
- return '<!doctype html>'+doc.documentElement.outerHTML}
-async function publish(added){const t=Date.now();say('بينشر...');
- const old=(await api('GET',current+'&meta=files')).j||{},files={};
- for(const f of added){let n=f.webkitRelativePath?f.webkitRelativePath.replace(/^[^/]+\//,''):f.name;const same=Object.keys(old).filter(k=>k.endsWith('/'+n));if(!(n in old)&&same.length===1)n=same[0];files[n]=await asData(f)}
- const map=new Map(await Promise.all(Object.entries({...old,...files}).map(async([n,u])=>[n,await(await fetch(u)).blob()])));
- const html=await bundle(map);if(html.length>2000000)throw new Error('المشروع أكبر من الحد (2 مليون حرف)');
- if(!(await api('PATCH',current,JSON.stringify({html,files}))).id)throw new Error('المشروع مش موجود');
- seen='';await load();say('اتنشر في '+((Date.now()-t)/1000).toFixed(1)+' ثانية')}
-async function upload(e){const input=e.target;if(!input.files.length)return;try{await publish([...input.files])}catch(err){say(err.message)}input.value=''}
-$('#files').onchange=$('#folder').onchange=upload;
-const unmax=()=>$('#stage').classList.remove('max');
 $('#full').onclick=()=>{const st=$('#stage'),fallback=()=>st.classList.add('max');st.requestFullscreen?st.requestFullscreen().catch(fallback):fallback()};
-$('#exit').onclick=()=>{unmax();if(document.fullscreenElement)document.exitFullscreen()};
-const link=()=>location.origin+location.pathname+'?p='+current+'&view=1';
-$('#live').onclick=()=>navigator.clipboard.writeText(link()).then(()=>say('لينك الموقع اتنسخ'),()=>say(link()));
-$('#open').onclick=()=>open(link());
-$('#qr').onclick=()=>{const b=$('#qrbox');b.replaceChildren();if(window.QRCode)new QRCode(b,{text:link(),width:180,height:180});$('#qrdlg').showModal()};
-$('#down').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([last],{type:'text/html'}));a.download='site-'+current+'.html';a.click()};
-const send=files=>upload({target:{files,value:''}});
-$('#paste').onclick=()=>{editing='';$('#code').value='';$('#codedlg').showModal()};
-$('#publish').onclick=()=>{const c=$('#code').value;if(c.trim())send([new File([c],editing||'index.html')]);$('#codedlg').close()};
-document.ondragover=e=>e.preventDefault();document.ondrop=e=>{e.preventDefault();if(e.dataTransfer.files.length)send(e.dataTransfer.files)};
-const kb=n=>n>1e6?(n/1e6).toFixed(1)+' MB':Math.ceil(n/1e3)+' KB';
-const el=(t,text)=>Object.assign(document.createElement(t),{textContent:text||''});
-function draw(d){all=d;const sum=k=>d.reduce((t,x)=>t+ +x[k],0);$('#n').textContent=d.length;$('#sz').textContent=kb(sum('size'));$('#hits').textContent=sum('hits');$('#url').textContent=current?link():'';
- $('#list').replaceChildren(...d.filter(x=>x.name.includes($('#q').value)).map(x=>{const b=el('button');b.className=x.id===current?'on':'';b.append(el('b',x.name),el('small',kb(x.size)+'، '+x.hits+' زيارة'));b.onclick=()=>pick(x.id);return b}))}
-$('#q').oninput=()=>draw(all);
-const act=async(fn,done)=>{try{await fn();seen='';await load();say(done)}catch(e){say(e.message)}};
-$('#ren').onclick=()=>{const n=prompt('الاسم الجديد');if(n)act(()=>api('PATCH',current,JSON.stringify({name:n})),'الاسم اتغيّر')};
-$('#del').onclick=()=>{if(confirm('تمسح الموقع ونسخه القديمة نهائياً؟'))act(()=>api('DELETE',current),'اتمسح')};
-$('#wa').onclick=()=>open('https://wa.me/?text='+encodeURIComponent(link()));
-$('#hist').onclick=async()=>{try{const v=await api('GET',current+'&history');$('#vers').replaceChildren(...v.map(x=>{const b=el('button','رجّع نسخة '+new Date(x.at).toLocaleString('ar-EG')+' ('+kb(x.size)+')');b.onclick=()=>{$('#histdlg').close();act(()=>api('POST',current+'&restore='+x.id),'النسخة رجعت')};return b}));if(!v.length)$('#vers').textContent='مفيش نسخ قديمة لسه';$('#histdlg').showModal()}catch(e){say(e.message)}};
-if(view)document.body.classList.add('view');
-const post=()=>$('#screen').contentWindow.postMessage({notes,mode},'*');
-const save=async n=>{if(!(await api('PATCH',current,JSON.stringify({notes:n}))).id)throw new Error('اعمل موقع جديد الأول');seen='';await load();post()};
+$('#exit').onclick=()=>{$('#stage').classList.remove('max');if(document.fullscreenElement)document.exitFullscreen()};
+/* notes */
+const save=async n=>{if(!(await api('PATCH',current,JSON.stringify({notes:n}))).id)throw new Error(t('nosite'));await reload();post()};
 let draft=null;
 const openNote=(id,n)=>{draft={id,n};$('#note').value=n.t||'';$('#notedel').hidden=!notes[id];$('#notedlg').showModal()};
-$('#notesave').onclick=async()=>{const t=$('#note').value.trim();if(!t)return say('اكتب الملاحظة الأول');try{await save({[draft.id]:{...draft.n,t}});$('#notedlg').close()}catch(x){say(x.message)}};
-$('#notecopy').onclick=()=>{const b=$('#notecopy');navigator.clipboard.writeText($('#note').value).then(()=>b.textContent='اتنسخ ✓',()=>{$('#note').select();b.textContent='دوس نسخ من الكيبورد'});setTimeout(()=>b.textContent='انسخ',2000)};
+$('#notesave').onclick=async()=>{const v=$('#note').value.trim();if(!v)return say(t('write'));try{await save({[draft.id]:{...draft.n,t:v}});$('#notedlg').close()}catch(x){say(x.message)}};
+$('#notecopy').onclick=()=>toClip($('#note').value);
 $('#notedel').onclick=async()=>{try{await save({[draft.id]:null});$('#notedlg').close()}catch(x){say(x.message)}};
 addEventListener('message',async e=>{if(e.source!==$('#screen').contentWindow)return;const d=e.data;try{if(d.ready)post();
- if(d.at&&mode==='pen')openNote(String(Date.now()),d.at);
+ if(d.at&&mode)openNote(String(Date.now()),d.at);
  if(d.pin&&notes[d.pin])openNote(d.pin,notes[d.pin]);
- if(d.stroke&&mode==='pen')await save({[Date.now()]:{p:d.stroke}})}catch(x){say(x.message);post()}});
+ if(d.stroke&&mode)await save({[Date.now()]:{p:d.stroke}})}catch(x){say(x.message);post()}});
 $('#pen').onclick=()=>{mode=mode?'':'pen';$('#pen').classList.toggle('on',!!mode);$('#undo').hidden=!mode;post()};
-$('#undo').onclick=async()=>{const k=Object.keys(notes).filter(k=>notes[k].p).sort().pop();if(!k)return say('مفيش رسم تمسحه');try{await save({[k]:null})}catch(x){say(x.message)}};
+$('#undo').onclick=async()=>{const k=Object.keys(notes).filter(k=>notes[k].p).sort().pop();if(!k)return say(t('nostroke'));try{await save({[k]:null})}catch(x){say(x.message)}};
+/* language */
+function apply(){const h=document.documentElement;h.lang=lang;h.dir=lang==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$('#q').placeholder=t('search');$('#note').placeholder=t('note');
+ for(const id of['pen','undo'])$('#'+id).title=$('#'+id).ariaLabel=t(id);$('#lang').textContent=lang==='ar'?'English':'العربية'}
+$('#lang').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.lcLang=lang}catch{}apply();reload()};
+if(view)document.body.classList.add('view');apply();load();setInterval(()=>document.hidden||load(),1500);
 </script></body></html>
