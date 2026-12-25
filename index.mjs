@@ -7,12 +7,18 @@ const obj=v=>typeof v=='string'?JSON.parse(v):v||{}
 // S3 presigned URL (SigV4)
 const enc=s=>encodeURIComponent(s).replace(/[!'()*]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase())
 const hash=s=>createHash('sha256').update(s).digest('hex'),mac=(k,s)=>createHmac('sha256',k).update(s).digest()
-function sign(method,key){const u=new URL(E.AWS_ENDPOINT_URL_S3),path='/'+BUCKET+'/'+key.split('/').map(enc).join('/')
+function sign(method,key,sub){const u=new URL(E.AWS_ENDPOINT_URL_S3),path='/'+BUCKET+(key?'/'+key.split('/').map(enc).join('/'):'')
 const at=new Date().toISOString().replace(/[-:]|\.\d+/g,''),day=at.slice(0,8),scope=`${day}/${E.AWS_REGION}/s3/aws4_request`
-const qs=Object.entries({'X-Amz-Algorithm':'AWS4-HMAC-SHA256','X-Amz-Credential':E.AWS_ACCESS_KEY_ID+'/'+scope,'X-Amz-Date':at,'X-Amz-Expires':'21600','X-Amz-SignedHeaders':'host'}).map(([k,v])=>k+'='+enc(v)).join('&')
+const qs=Object.entries({'X-Amz-Algorithm':'AWS4-HMAC-SHA256','X-Amz-Credential':E.AWS_ACCESS_KEY_ID+'/'+scope,'X-Amz-Date':at,'X-Amz-Expires':'21600','X-Amz-SignedHeaders':'host'}).map(([k,v])=>k+'='+enc(v)).join('&')+(sub?'&'+sub+'=':'')
 const canon=[method,path,qs,'host:'+u.host+'\n','host','UNSIGNED-PAYLOAD'].join('\n')
 let k='AWS4'+E.AWS_SECRET_ACCESS_KEY;for(const p of[day,E.AWS_REGION,'s3','aws4_request'])k=mac(k,p)
 return u.origin+path+'?'+qs+'&X-Amz-Signature='+mac(k,['AWS4-HMAC-SHA256',at,scope,hash(canon)].join('\n')).toString('hex')}
+// CORS for browser uploads: a bucket without a rule makes the PUT fail with "Failed to fetch"
+let corsDone=false
+async function setCors(){if(corsDone)return
+const body='<CORSConfiguration><CORSRule><AllowedOrigin>*</AllowedOrigin><AllowedMethod>GET</AllowedMethod><AllowedMethod>HEAD</AllowedMethod><AllowedMethod>PUT</AllowedMethod><AllowedHeader>*</AllowedHeader><ExposeHeader>ETag</ExposeHeader></CORSRule></CORSConfiguration>'
+const r=await fetch(sign('PUT','','cors'),{method:'PUT',headers:{'content-md5':createHash('md5').update(body).digest('base64')},body})
+if(r.ok)corsDone=true;else console.error('cors',r.status,await r.text())}
 const TYPES={html:'text/html;charset=utf-8',htm:'text/html;charset=utf-8',css:'text/css;charset=utf-8',js:'text/javascript;charset=utf-8',mjs:'text/javascript;charset=utf-8',json:'application/json',txt:'text/plain;charset=utf-8',svg:'image/svg+xml',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',mp4:'video/mp4',webm:'video/webm',mp3:'audio/mpeg',wav:'audio/wav',wasm:'application/wasm',glb:'model/gltf-binary',gltf:'model/gltf+json',pdf:'application/pdf',woff:'font/woff',woff2:'font/woff2'}
 const entry=f=>'index.html' in f?'index.html':Object.keys(f).find(n=>/\.html?$/i.test(n))
 async function serve(r,id,name){const row=(await q('select files,html from live where id=$1',[id]))[0];if(!row)return out({},404)
@@ -37,7 +43,7 @@ const row=(await q('select files,html is not null and html<>\'\' h from live whe
 return out({entry:row&&(entry(obj(row.files))||(row.h?'index.html':null))})}
 if(!allowed(r))return out({},401)
 const b=await r.text()
-if(m=='POST'&&p.has('sign')){const k=`s/${id}/${randomUUID()}/${b}`;return out({k,url:sign('PUT',k)})}
+if(m=='POST'&&p.has('sign')){await setCors().catch(e=>console.error(String(e)));const k=`s/${id}/${randomUUID()}/${b}`;return out({k,url:sign('PUT',k)})}
 if(m=='PATCH'){const j=JSON.parse(b),x=v=>v?JSON.stringify(v):null
 for(const v of Object.values(j.files||{}))if(v&&!String(v.k).startsWith(`s/${id}/`))return out({},400)
 const nf="jsonb_strip_nulls(files||coalesce($2::jsonb,'{}'))"
