@@ -54,14 +54,21 @@ body.view .top,body.view aside,body.view .head,body.view #url,body.view .viewbar
 const API='https://br-autumn-dust-bhi6sdyt-showcase.compute.c-10.eu-central-1.aws.neon.tech/';
 const $=s=>document.querySelector(s),el=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text??''});
 const L={ar:{search:'دوّر على موقع',new:'جديد',folder:'ارفع فولدر',paste:'الصق كود',drop:'اسحب الملفات هنا. الملف اللي بنفس الاسم بيتبدّل بالأحدث',upload:'ارفع ملفات',open:'افتح الموقع',live:'انسخ اللينك',more:'المزيد',ren:'غيّر الاسم',hist:'النسخ القديمة',wa:'ابعته واتساب',qr:'افتحه على الموبايل',down:'نزّل نسخة',copy:'انسخ لينك اللوحة',del:'امسح الموقع',full:'كامل',mobile:'موبايل',tablet:'تابلت',laptop:'لابتوب',wide:'شاشة كبيرة',rotate:'لف الشاشة',fs:'ملء الشاشة',exit:'خروج',langs:'اللغات',map:'خريطة المشروع',save:'احفظ',cp:'انسخ',remove:'امسح',close:'إغلاق',publish:'احفظ وانشر',note:'اكتب ملاحظتك',pen:'قلم',undo:'تراجع عن الرسم',
-online:'متصل',offline:'مفيش اتصال بالسيرفر',busy:'بينشر...',done:'اتنشر',server:'السيرفر مش رادد',nosite:'اعمل موقع جديد الأول',big:'المشروع أكبر من الحد',nohtml:'مفيش ملف HTML',copied:'اتنسخ',name:'اسم المشروع',newname:'الاسم الجديد',askdel:'تمسح الموقع ونسخه القديمة نهائياً؟',askfile:'تمسح الملف ده؟',deleted:'اتمسح',renamed:'الاسم اتغيّر',restored:'النسخة رجعت',restore:'رجّع نسخة',nover:'مفيش نسخ قديمة لسه',nofiles:'مفيش ملفات. ارفع ملفات المشروع عشان تظهر هنا',write:'اكتب الملاحظة الأول',nostroke:'مفيش رسم تمسحه',sites:'مواقع',visits:'زيارة',empty:'ارفع مشروعك وهيظهر هنا',other:'أخرى'},
+pass:'اكتب كلمة السر',locked:'محتاج كلمة السر',online:'متصل',offline:'مفيش اتصال بالسيرفر',busy:'بينشر...',done:'اتنشر',server:'السيرفر مش رادد',nosite:'اعمل موقع جديد الأول',big:'المشروع أكبر من الحد',nohtml:'مفيش ملف HTML',copied:'اتنسخ',name:'اسم المشروع',newname:'الاسم الجديد',askdel:'تمسح الموقع ونسخه القديمة نهائياً؟',askfile:'تمسح الملف ده؟',deleted:'اتمسح',renamed:'الاسم اتغيّر',restored:'النسخة رجعت',restore:'رجّع نسخة',nover:'مفيش نسخ قديمة لسه',nofiles:'مفيش ملفات. ارفع ملفات المشروع عشان تظهر هنا',write:'اكتب الملاحظة الأول',nostroke:'مفيش رسم تمسحه',sites:'مواقع',visits:'زيارة',empty:'ارفع مشروعك وهيظهر هنا',other:'أخرى'},
 en:{search:'Find a site',new:'New',folder:'Upload folder',paste:'Paste code',drop:'Drop files here. A file with the same name is replaced',upload:'Upload files',open:'Open site',live:'Copy link',more:'More',ren:'Rename',hist:'History',wa:'Send on WhatsApp',qr:'Open on phone',down:'Download',copy:'Copy dashboard link',del:'Delete site',full:'Fit',mobile:'Phone',tablet:'Tablet',laptop:'Laptop',wide:'Large screen',rotate:'Rotate',fs:'Full screen',exit:'Exit',langs:'Languages',map:'Project files',save:'Save',cp:'Copy',remove:'Delete',close:'Close',publish:'Save and publish',note:'Write your note',pen:'Pen',undo:'Undo drawing',
-online:'Connected',offline:'Cannot reach the server',busy:'Publishing...',done:'Published',server:'The server did not respond',nosite:'Create a site first',big:'Project is too large',nohtml:'No HTML file',copied:'Copied',name:'Project name',newname:'New name',askdel:'Delete this site and its history for good?',askfile:'Delete this file?',deleted:'Deleted',renamed:'Renamed',restored:'Version restored',restore:'Restore',nover:'No older versions yet',nofiles:'No files yet. Upload your project to see it here',write:'Write the note first',nostroke:'No drawing to undo',sites:'sites',visits:'visits',empty:'Upload your project to see it here',other:'Other'}};
+pass:'Enter the password',locked:'Password required',online:'Connected',offline:'Cannot reach the server',busy:'Publishing...',done:'Published',server:'The server did not respond',nosite:'Create a site first',big:'Project is too large',nohtml:'No HTML file',copied:'Copied',name:'Project name',newname:'New name',askdel:'Delete this site and its history for good?',askfile:'Delete this file?',deleted:'Deleted',renamed:'Renamed',restored:'Version restored',restore:'Restore',nover:'No older versions yet',nofiles:'No files yet. Upload your project to see it here',write:'Write the note first',nostroke:'No drawing to undo',sites:'sites',visits:'visits',empty:'Upload your project to see it here',other:'Other'}};
 let lang='ar';try{lang=localStorage.lcLang||(navigator.language.startsWith('ar')?'ar':'en')}catch{}
 const t=k=>L[lang][k];
 const say=m=>{$('#status').textContent=m;clearTimeout(window.tm);window.tm=setTimeout(()=>$('#status').textContent='',4000)};
 const view=new URLSearchParams(location.search).has('view');let counted=0,all=[],seen='',busy=false,files={},nv='',fv='';
-const api=async(method='GET',id=0,body)=>{const r=await fetch(API+'?id='+id,{method,body});if(!r.ok)throw new Error(t('server'));return r.json()};
+const getKey=()=>{try{return localStorage.lcKey||''}catch{return window.lcKey||''}};
+const api=async(method='GET',id=0,body)=>{const r=await fetch(API+'?id='+id,{method,body,headers:method==='GET'?{}:{'x-key':encodeURIComponent(getKey())}});
+ if(r.status===401){const k=prompt(t('pass'));if(!k)throw new Error(t('locked'));window.lcKey=k;try{localStorage.lcKey=k}catch{}return api(method,id,body)}
+ if(!r.ok)throw new Error(t('server'));return r.json()};
+const path=(id,n)=>API+'s/'+id+'/'+n.split('/').map(encodeURIComponent).join('/');
+const page=async(id,entry)=>{if(!entry)return '';const html=await(await fetch(path(id,entry),{cache:'no-cache'})).text();
+ const head='<base href="'+path(id,entry)+'"><script>addEventListener("click",e=>{const a=e.target.closest&&e.target.closest(\'a[href^="#"]\');if(a){e.preventDefault();document.getElementById(a.getAttribute("href").slice(1))?.scrollIntoView()}})<\/script>';
+ const m=html.match(/<head(\s[^>]*)?>/i)||html.match(/<!doctype[^>]*>/i);return m?html.replace(m[0],()=>m[0]+head):head+html};
 const PIN=`<script>(()=>{let mode='',N={},line=null,pts=[];const R=document.documentElement,NS='http://www.w3.org/2000/svg';
 const box=document.createElement('div'),svg=document.createElementNS(NS,'svg');
 svg.style.cssText='position:absolute;top:0;left:0;overflow:hidden;z-index:2147483646;touch-action:none';
@@ -82,7 +89,7 @@ const link=()=>location.origin+location.pathname+'?p='+current+'&view=1';
 const post=()=>$('#screen').contentWindow.postMessage({notes,mode},'*');
 async function load(){if(busy)return;busy=true;try{const data=await api();if(!data.some(x=>x.id===current))current=data.at(-1)?.id||0;
  const row=data.find(x=>x.id===current),sig=JSON.stringify([current,data,lang]);if(sig!==seen){const ver=row?row.id+row.updated_at:'none'+lang;
-  if(ver!==$('#screen').dataset.v){show(row?(await api('GET',current+(view&&!counted?(counted=1,'&hit'):''))).html:'');$('#screen').dataset.v=ver}
+  if(ver!==$('#screen').dataset.v){show(row?await page(current,(await api('GET',current+(view&&!counted?(counted=1,'&hit'):''))).entry):'');$('#screen').dataset.v=ver}
   draw(data);
   if(row&&row.nv+current!==nv){notes=(await api('GET',current+'&meta=notes')).j||{};nv=row.nv+current;post()}else if(!row){notes={}}
   if(!view&&ver+lang!==fv){files=row?(await api('GET',current+'&meta=files')).j||{}:{};fv=ver+lang;repo()}
@@ -97,7 +104,7 @@ function draw(d){all=d;const q=$('#q').value.toLowerCase(),row=d.find(x=>x.id===
 /* repository view */
 const LANG={html:['HTML','#e34c26'],htm:['HTML','#e34c26'],css:['CSS','#663399'],scss:['SCSS','#c6538c'],js:['JavaScript','#f1e05a'],mjs:['JavaScript','#f1e05a'],cjs:['JavaScript','#f1e05a'],jsx:['JavaScript','#f1e05a'],ts:['TypeScript','#3178c6'],tsx:['TypeScript','#3178c6'],py:['Python','#3572a5'],php:['PHP','#4f5d95'],java:['Java','#b07219'],kt:['Kotlin','#a97bff'],swift:['Swift','#f05138'],dart:['Dart','#00b4ab'],c:['C','#555555'],h:['C','#555555'],cpp:['C++','#f34b7d'],cs:['C#','#178600'],go:['Go','#00add8'],rs:['Rust','#dea584'],rb:['Ruby','#701516'],sql:['SQL','#e38c00'],sh:['Shell','#89e051'],vue:['Vue','#41b883'],svelte:['Svelte','#ff3e00'],lua:['Lua','#000080'],r:['R','#198ce7']};
 const ext=n=>n.split('.').pop().toLowerCase();
-const bytes=u=>{const b=u.slice(u.indexOf(',')+1);return Math.floor(b.length*3/4)-(b.endsWith('==')?2:b.endsWith('=')?1:0)};
+const bytes=v=>typeof v==='string'?Math.floor((v.length-v.indexOf(',')-1)*3/4):v.s;
 const isText=n=>LANG[ext(n)]||/\.(json|txt|md|svg|xml|yml|yaml|webmanifest|csv|env\.example|gitignore)$/i.test(n);
 function repo(){const sum={};for(const[n,u]of Object.entries(files)){const l=LANG[ext(n)];if(l){sum[l[0]]??=[0,l[1]];sum[l[0]][0]+=bytes(u)}}
  const total=Object.values(sum).reduce((a,x)=>a+x[0],0)||1,rows=Object.entries(sum).sort((a,b)=>b[1][0]-a[1][0]);
@@ -108,31 +115,19 @@ function repo(){const sum={};for(const[n,u]of Object.entries(files)){const l=LAN
   const b=el('button');b.append(el('bdi',n.slice(i+1)),el('small',LANG[ext(n)]?.[0]||t('other')),el('small',kb(bytes(files[n]))));b.onclick=()=>openFile(n);out.push(b)}
  if(!out.length){const e=el('div',t('nofiles'));e.id='empty';out.push(e)}$('#tree').replaceChildren(...out)}
 const editor=(name,text,pic)=>{editing=name;$('#fname').textContent=name||'index.html';$('#code').value=text;$('#code').hidden=!!pic;$('#publish').hidden=!!pic;$('#pic').hidden=!pic;if(pic)$('#pic').src=pic;$('#fdel').hidden=!name;$('#codedlg').showModal()};
-async function openFile(n){const u=files[n];if(isText(n)&&!n.endsWith('.svg'))return editor(n,await(await fetch(u)).text());
- editor(n,'',u.replace(/^data:[^;,]*/,'data:'+(n.endsWith('.svg')?'image/svg+xml':ext(n)==='png'?'image/png':'image/jpeg')))}
+async function openFile(n){const u=path(current,n);
+ if(isText(n)&&!n.endsWith('.svg')&&bytes(files[n])<1e6)return editor(n,await(await fetch(u,{cache:'no-cache'})).text());
+ if(/\.(png|jpe?g|gif|webp|svg)$/i.test(n))return editor(n,'',u);open(u)}
 /* publishing */
-const asData=f=>new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
-async function bundle(map){
- const main=map.has('index.html')?'index.html':[...map.keys()].find(n=>/\.html?$/i.test(n));
- if(!main)return null;
- const dir=main.includes('/')?main.slice(0,main.lastIndexOf('/')+1):'';
- const find=u=>u&&!/^(https?:|data:|\/\/|#)/.test(u)?map.get(dir+decodeURI(u.split(/[?#]/)[0]).replace(/^\.?\//,'')):null;
- const doc=new DOMParser().parseFromString(await map.get(main).text(),'text/html');
- for(const l of doc.querySelectorAll('link[rel=stylesheet]')){const f=find(l.getAttribute('href'));if(f){const s=doc.createElement('style');s.textContent=await f.text();l.replaceWith(s)}}
- for(const s of doc.querySelectorAll('script[src]')){const f=find(s.getAttribute('src'));if(!f)continue;s.removeAttribute('src');s.textContent=(await f.text()).replace(/<\/script/gi,'<\\/script');if(s.defer)doc.body.append(s)}
- for(const e of doc.querySelectorAll('img[src],video[src],audio[src],source[src]')){const f=find(e.getAttribute('src'));if(f){const type=/\.svg$/i.test(e.getAttribute('src'))?'image/svg+xml':f.type;e.setAttribute('src',await asData(new Blob([f],{type})))}}
- if(!doc.querySelector('meta[charset]')){const m=doc.createElement('meta');m.setAttribute('charset','utf-8');doc.head.prepend(m)}
- return '<!doctype html>'+doc.documentElement.outerHTML}
 async function publish(added,removed){if(!current)throw new Error(t('nosite'));const id=current;say(t('busy'));
- const old=(await api('GET',id+'&meta=files')).j||{},patch={};
+ const old=(await api('GET',id+'&meta=files')).j||{},patch={};let i=0;
  for(const f of added){let n=f.webkitRelativePath?f.webkitRelativePath.replace(/^[^/]+\//,''):f.name;
   const clean=n.replace(/ ?\(\d+\)(?=\.[^./]+$)/,'');if(clean in old)n=clean;
-  const same=Object.keys(old).filter(k=>k.endsWith('/'+n));if(!(n in old)&&same.length===1)n=same[0];patch[n]=await asData(f)}
+  const same=Object.keys(old).filter(k=>k.endsWith('/'+n));if(!(n in old)&&same.length===1)n=same[0];
+  const{k,url}=await api('POST',id+'&sign',n);say(t('busy')+' '+(++i)+'/'+added.length+' '+n);
+  if(!(await fetch(url,{method:'PUT',body:f})).ok)throw new Error(t('server'));patch[n]={k,s:f.size}}
  if(removed)patch[removed]=null;
- const merged=Object.entries({...old,...patch}).filter(([,u])=>u);
- const map=new Map(await Promise.all(merged.map(async([n,u])=>[n,await(await fetch(u)).blob()])));
- const html=await bundle(map);if(html&&html.length>2000000)throw new Error(t('big'));
- if(!(await api('PATCH',id,JSON.stringify({html,files:patch}))).id)throw new Error(t('nosite'));
+ if(!(await api('PATCH',id,JSON.stringify({files:patch}))).id)throw new Error(t('nosite'));
  await reload();say(t('done'))}
 const send=async(list,removed)=>{try{await publish([...list],removed)}catch(e){say(e.message)}};
 $('#files').onchange=$('#folder').onchange=async e=>{if(e.target.files.length)await send(e.target.files);e.target.value=''};
@@ -151,7 +146,7 @@ $('#copy').onclick=()=>toClip(location.href);$('#live').onclick=()=>toClip(link(
 $('#wa').onclick=()=>open('https://wa.me/?text='+encodeURIComponent(link()));
 $('#qr').onclick=()=>{const b=$('#qrbox');b.replaceChildren();if(window.QRCode)new QRCode(b,{text:link(),width:180,height:180});$('#qrdlg').showModal()};
 $('#down').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([last],{type:'text/html;charset=utf-8'}));a.download='site-'+current+'.html';a.click()};
-$('#hist').onclick=async()=>{try{const v=await api('GET',current+'&history');$('#vers').replaceChildren(...v.map(x=>{const b=el('button',t('restore')+' '+new Date(x.at).toLocaleString(lang==='ar'?'ar-EG':'en')+' ('+kb(x.size)+')');b.onclick=()=>{$('#histdlg').close();act(()=>api('POST',current+'&restore='+x.id),t('restored'))};return b}));if(!v.length)$('#vers').textContent=t('nover');$('#histdlg').showModal()}catch(e){say(e.message)}};
+$('#hist').onclick=async()=>{try{const v=await api('GET',current+'&history');$('#vers').replaceChildren(...v.map(x=>{const b=el('button',t('restore')+' '+new Date(x.at).toLocaleString(lang==='ar'?'ar-EG':'en'));b.onclick=()=>{$('#histdlg').close();act(()=>api('POST',current+'&restore='+x.id),t('restored'))};return b}));if(!v.length)$('#vers').textContent=t('nover');$('#histdlg').showModal()}catch(e){say(e.message)}};
 $('#more').onclick=e=>{if(e.target.closest('div button'))$('#more').open=false};
 $('#q').oninput=()=>draw(all);
 /* preview */
