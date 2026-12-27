@@ -1,10 +1,9 @@
-import {createHash,createHmac,timingSafeEqual,randomUUID} from 'node:crypto'
+import {createHash,createHmac,randomUUID} from 'node:crypto'
 const E=process.env,U=E.DATABASE_URL,BUCKET='sites'
 const H={'access-control-allow-origin':'*','access-control-allow-methods':'GET,HEAD,POST,PATCH,DELETE','access-control-allow-headers':'x-key,range,content-type','access-control-expose-headers':'content-length,content-range'}
 const q=async(query,params=[])=>{const r=await fetch('https://'+new URL(U).hostname.replace(/^[^.]+/,'api')+'/sql',{method:'POST',headers:{'Neon-Connection-String':U},body:JSON.stringify({query,params})}),d=await r.json();if(!r.ok)throw Error(d.message);return d.rows}
 const out=(d,status=200)=>Response.json(d,{status,headers:H})
 const obj=v=>typeof v=='string'?JSON.parse(v):v||{}
-// S3 presigned URL (SigV4)
 const enc=s=>encodeURIComponent(s).replace(/[!'()*]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase())
 const hash=s=>createHash('sha256').update(s).digest('hex'),mac=(k,s)=>createHmac('sha256',k).update(s).digest()
 function sign(method,key,sub){const u=new URL(E.AWS_ENDPOINT_URL_S3),path='/'+BUCKET+(key?'/'+key.split('/').map(enc).join('/'):'')
@@ -13,7 +12,6 @@ const qs=Object.entries({'X-Amz-Algorithm':'AWS4-HMAC-SHA256','X-Amz-Credential'
 const canon=[method,path,qs,'host:'+u.host+'\n','host','UNSIGNED-PAYLOAD'].join('\n')
 let k='AWS4'+E.AWS_SECRET_ACCESS_KEY;for(const p of[day,E.AWS_REGION,'s3','aws4_request'])k=mac(k,p)
 return u.origin+path+'?'+qs+'&X-Amz-Signature='+mac(k,['AWS4-HMAC-SHA256',at,scope,hash(canon)].join('\n')).toString('hex')}
-// CORS for browser uploads: a bucket without a rule makes the PUT fail with "Failed to fetch"
 let corsDone=false
 async function setCors(){if(corsDone)return
 const body='<CORSConfiguration><CORSRule><AllowedOrigin>*</AllowedOrigin><AllowedMethod>GET</AllowedMethod><AllowedMethod>HEAD</AllowedMethod><AllowedMethod>PUT</AllowedMethod><AllowedHeader>*</AllowedHeader><ExposeHeader>ETag</ExposeHeader></CORSRule></CORSConfiguration>'
@@ -29,7 +27,6 @@ const range=r.headers.get('range'),s=await fetch(sign('GET',v.k),{headers:range?
 if(!s.ok)return out({},s.status)
 for(const h of['content-length','content-range','accept-ranges'])if(s.headers.has(h))head[h]=s.headers.get(h)
 return new Response(s.body,{status:s.status,headers:head})}
-const allowed=r=>!!E.KEY&&timingSafeEqual(Buffer.from(hash(r.headers.get('x-key')||'')),Buffer.from(hash(encodeURIComponent(E.KEY))))
 export default async r=>{const m=r.method,url=new URL(r.url),p=url.searchParams,id=+p.get('id')||0
 if(m=='OPTIONS')return new Response(null,{headers:H})
 try{const s=url.pathname.match(/^\/s\/(\d+)\/(.*)$/)
@@ -41,7 +38,6 @@ if(!id)return out(await q("select id,name,updated_at,hits,(select coalesce(sum(c
 if(p.has('hit'))await q('update live set hits=hits+1 where id=$1',[id])
 const row=(await q('select files,html is not null and html<>\'\' h from live where id=$1',[id]))[0]
 return out({entry:row&&(entry(obj(row.files))||(row.h?'index.html':null))})}
-if(!allowed(r))return out({},401)
 const b=await r.text()
 if(m=='POST'&&p.has('sign')){await setCors().catch(e=>console.error(String(e)));const k=`s/${id}/${randomUUID()}/${b}`;return out({k,url:sign('PUT',k)})}
 if(m=='PATCH'){const j=JSON.parse(b),x=v=>v?JSON.stringify(v):null
