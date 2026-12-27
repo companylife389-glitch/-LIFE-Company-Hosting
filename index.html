@@ -28,6 +28,13 @@ textarea{width:100%;height:55vh;direction:ltr;font:13px/1.6 ui-monospace,monospa
 #vers{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto}#pic{max-width:100%;max-height:55vh;display:block;margin:auto}#qrbox{display:inline-block;background:#fff;padding:10px}
 body.view .top,body.view aside,body.view .head,body.view #url,body.view .viewbar,body.view .repo{display:none}body.view .shell{display:block}body.view section{padding:0}body.view .frame{border:0;border-radius:0}body.view #stage{height:100vh;height:100dvh}
 @media(max-width:760px){.shell{display:block}aside{border:0;border-bottom:1px solid var(--line)}#list{max-height:180px}section{padding:14px 12px 40px}}
+/* colour accent */
+:root{--teal:#8b7cff;--sand:#ffb35c}
+body{background:radial-gradient(900px 420px at 100% 0,#8b7cff26,transparent 70%),radial-gradient(800px 500px at 0 100%,#ff6f9122,transparent 70%),var(--bg) fixed}
+.top{background:linear-gradient(90deg,#6d5dfc,#d8569b,#ff8a5c);border:0}.top b,.top #conn{color:#fff}.top #lang{background:#0004;border-color:#fff6;color:#fff}
+.go{background:linear-gradient(135deg,#7b6cff,#e0609a);border:0;color:#fff}.go:hover{filter:brightness(1.12)}
+h2{color:#c9c0ff}#list .on{box-shadow:inset 0 0 0 1px #8b7cff}
+.pickrow{display:flex;gap:10px;align-items:center;padding:6px 4px;cursor:pointer;overflow-wrap:anywhere}#rmlist{max-height:50vh;overflow:auto;border-top:1px solid var(--line)}#rmgo:disabled{opacity:.5;cursor:default}
 </style></head><body>
 <header class="top"><img src="logo.svg" alt=""><b translate="no">LIFE Company Hosting</b><span id="conn"></span><button id="lang" translate="no">English</button></header>
 <div class="shell"><aside>
@@ -39,7 +46,7 @@ body.view .top,body.view aside,body.view .head,body.view #url,body.view .viewbar
 <div id="sum"></div></aside>
 <section>
 <div class="head"><h1 id="title" dir="auto"></h1><button class="go" id="up" data-i="upload"></button><input id="files" type="file" multiple hidden><button id="open" data-i="open"></button><button id="live" data-i="live"></button>
-<details id="more"><summary data-i="more"></summary><div><button id="ren" data-i="ren"></button><button id="hist" data-i="hist"></button><button id="wa" data-i="wa"></button><button id="qr" data-i="qr"></button><button id="down" data-i="down"></button><button id="copy" data-i="copy"></button><button id="del" class="danger" data-i="del"></button></div></details></div>
+<details id="more"><summary data-i="more"></summary><div><button id="ren" data-i="ren"></button><button id="hist" data-i="hist"></button><button id="wa" data-i="wa"></button><button id="qr" data-i="qr"></button><button id="down" data-i="down"></button><button id="copy" data-i="copy"></button><button id="rmf" class="danger" data-i="rmf"></button><button id="del" class="danger" data-i="del"></button></div></details></div>
 <span id="url"></span>
 <div class="frame"><div class="viewbar"><select id="size"><option value="" data-i="full"></option><option value="390x844" data-i="mobile"></option><option value="820x1180" data-i="tablet"></option><option value="1366x768" data-i="laptop"></option><option value="1920x1080" data-i="wide"></option></select><button id="rotate" data-i="rotate"></button><button id="full" data-i="fs"></button></div>
 <div id="stage"><iframe id="screen" title="preview" sandbox="allow-scripts allow-forms allow-popups" allow="fullscreen"></iframe><button id="exit" data-i="exit"></button><div id="tools2"><button id="pen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg></button><button id="undo" hidden>↶</button></div></div></div>
@@ -47,15 +54,16 @@ body.view .top,body.view aside,body.view .head,body.view #url,body.view .viewbar
 </section></div>
 <dialog id="notedlg"><textarea id="note" dir="auto"></textarea><form method="dialog"><button type="button" class="go" id="notesave" data-i="save"></button><button type="button" id="notecopy" data-i="cp"></button><button type="button" class="danger" id="notedel" data-i="remove"></button><button data-i="close"></button></form></dialog>
 <dialog id="codedlg"><h2 id="fname" dir="ltr" style="margin-top:0"></h2><img id="pic" alt=""><textarea id="code" spellcheck="false"></textarea><form method="dialog"><button type="button" class="go" id="publish" data-i="publish"></button><button type="button" class="danger" id="fdel" data-i="remove"></button><button data-i="close"></button></form></dialog>
+<dialog id="rmdlg"><label class="pickrow"><input type="checkbox" id="rmall"> <b data-i="all"></b></label><div id="rmlist"></div><form method="dialog"><button type="button" class="danger" id="rmgo" data-i="remove"></button><button data-i="close"></button></form></dialog>
 <dialog id="histdlg"><div id="vers"></div><form method="dialog"><button data-i="close"></button></form></dialog><dialog id="qrdlg"><div id="qrbox"></div><form method="dialog"><button data-i="close"></button></form></dialog>
 <span id="status" role="status"></span>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 const API='https://br-autumn-dust-bhi6sdyt-showcase.compute.c-10.eu-central-1.aws.neon.tech/';
 const $=s=>document.querySelector(s),el=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text??''});
-const L={ar:{search:'دوّر على موقع',new:'جديد',folder:'ارفع فولدر',paste:'الصق كود',drop:'اسحب الملفات هنا. الملف اللي بنفس الاسم بيتبدّل بالأحدث',upload:'ارفع ملفات',open:'افتح الموقع',live:'انسخ اللينك',more:'المزيد',ren:'غيّر الاسم',hist:'النسخ القديمة',wa:'ابعته واتساب',qr:'افتحه على الموبايل',down:'نزّل نسخة',copy:'انسخ لينك اللوحة',del:'امسح الموقع',full:'كامل',mobile:'موبايل',tablet:'تابلت',laptop:'لابتوب',wide:'شاشة كبيرة',rotate:'لف الشاشة',fs:'ملء الشاشة',exit:'خروج',langs:'اللغات',map:'خريطة المشروع',save:'احفظ',cp:'انسخ',remove:'امسح',close:'إغلاق',publish:'احفظ وانشر',note:'اكتب ملاحظتك',pen:'قلم',undo:'تراجع عن الرسم',
+const L={ar:{search:'دوّر على موقع',new:'جديد',folder:'ارفع فولدر',paste:'الصق كود',drop:'اسحب الملفات هنا. الملف اللي بنفس الاسم بيتبدّل بالأحدث',upload:'ارفع ملفات',open:'افتح الموقع',live:'انسخ اللينك',more:'المزيد',ren:'غيّر الاسم',hist:'النسخ القديمة',wa:'ابعته واتساب',qr:'افتحه على الموبايل',down:'نزّل نسخة',copy:'انسخ لينك اللوحة',del:'امسح الموقع',rmf:'امسح ملفات',all:'اختار الكل',asksel:'تمسح الملفات المختارة؟ عددها:',full:'كامل',mobile:'موبايل',tablet:'تابلت',laptop:'لابتوب',wide:'شاشة كبيرة',rotate:'لف الشاشة',fs:'ملء الشاشة',exit:'خروج',langs:'اللغات',map:'خريطة المشروع',save:'احفظ',cp:'انسخ',remove:'امسح',close:'إغلاق',publish:'احفظ وانشر',note:'اكتب ملاحظتك',pen:'قلم',undo:'تراجع عن الرسم',
 pass:'اكتب كلمة السر',locked:'محتاج كلمة السر',online:'متصل',offline:'مفيش اتصال بالسيرفر',busy:'بينشر...',done:'اتنشر',server:'السيرفر مش رادد',nosite:'اعمل موقع جديد الأول',big:'المشروع أكبر من الحد',nohtml:'مفيش ملف HTML',copied:'اتنسخ',name:'اسم المشروع',newname:'الاسم الجديد',askdel:'تمسح الموقع ونسخه القديمة نهائياً؟',askfile:'تمسح الملف ده؟',deleted:'اتمسح',renamed:'الاسم اتغيّر',restored:'النسخة رجعت',restore:'رجّع نسخة',nover:'مفيش نسخ قديمة لسه',nofiles:'مفيش ملفات. ارفع ملفات المشروع عشان تظهر هنا',write:'اكتب الملاحظة الأول',nostroke:'مفيش رسم تمسحه',sites:'مواقع',visits:'زيارة',empty:'ارفع مشروعك وهيظهر هنا',other:'أخرى'},
-en:{search:'Find a site',new:'New',folder:'Upload folder',paste:'Paste code',drop:'Drop files here. A file with the same name is replaced',upload:'Upload files',open:'Open site',live:'Copy link',more:'More',ren:'Rename',hist:'History',wa:'Send on WhatsApp',qr:'Open on phone',down:'Download',copy:'Copy dashboard link',del:'Delete site',full:'Fit',mobile:'Phone',tablet:'Tablet',laptop:'Laptop',wide:'Large screen',rotate:'Rotate',fs:'Full screen',exit:'Exit',langs:'Languages',map:'Project files',save:'Save',cp:'Copy',remove:'Delete',close:'Close',publish:'Save and publish',note:'Write your note',pen:'Pen',undo:'Undo drawing',
+en:{search:'Find a site',new:'New',folder:'Upload folder',paste:'Paste code',drop:'Drop files here. A file with the same name is replaced',upload:'Upload files',open:'Open site',live:'Copy link',more:'More',ren:'Rename',hist:'History',wa:'Send on WhatsApp',qr:'Open on phone',down:'Download',copy:'Copy dashboard link',del:'Delete site',rmf:'Delete files',all:'Select all',asksel:'Delete the selected files? Count:',full:'Fit',mobile:'Phone',tablet:'Tablet',laptop:'Laptop',wide:'Large screen',rotate:'Rotate',fs:'Full screen',exit:'Exit',langs:'Languages',map:'Project files',save:'Save',cp:'Copy',remove:'Delete',close:'Close',publish:'Save and publish',note:'Write your note',pen:'Pen',undo:'Undo drawing',
 pass:'Enter the password',locked:'Password required',online:'Connected',offline:'Cannot reach the server',busy:'Publishing...',done:'Published',server:'The server did not respond',nosite:'Create a site first',big:'Project is too large',nohtml:'No HTML file',copied:'Copied',name:'Project name',newname:'New name',askdel:'Delete this site and its history for good?',askfile:'Delete this file?',deleted:'Deleted',renamed:'Renamed',restored:'Version restored',restore:'Restore',nover:'No older versions yet',nofiles:'No files yet. Upload your project to see it here',write:'Write the note first',nostroke:'No drawing to undo',sites:'sites',visits:'visits',empty:'Upload your project to see it here',other:'Other'}};
 let lang='ar';try{lang=localStorage.lcLang||(navigator.language.startsWith('ar')?'ar':'en')}catch{}
 const t=k=>L[lang][k];
@@ -66,7 +74,7 @@ const api=async(method='GET',id=0,body)=>{const r=await fetch(API+'?id='+id,{met
  if(r.status===401){const k=prompt(t('pass'));if(!k)throw new Error(t('locked'));window.lcKey=k;try{localStorage.lcKey=k}catch{}return api(method,id,body)}
  if(!r.ok)throw new Error(t('server'));return r.json()};
 const path=(id,n)=>API+'s/'+id+'/'+n.split('/').map(encodeURIComponent).join('/');
-const page=async(id,entry)=>{if(!entry)return '';const html=await(await fetch(path(id,entry),{cache:'no-cache'})).text();
+const page=async(id,entry)=>{if(!entry)return '';const html=await(await fetch(path(id,entry),{cache:'no-cache'})).text();if(html==='{}')return '';
  const head='<base href="'+path(id,entry)+'"><script>addEventListener("click",e=>{const a=e.target.closest&&e.target.closest(\'a[href^="#"]\');if(a){e.preventDefault();document.getElementById(a.getAttribute("href").slice(1))?.scrollIntoView()}})<\/script>';
  const m=html.match(/<head(\s[^>]*)?>/i)||html.match(/<!doctype[^>]*>/i);return m?html.replace(m[0],()=>m[0]+head):head+html};
 const PIN=`<script>(()=>{let mode='',N={},line=null,pts=[];const R=document.documentElement,NS='http://www.w3.org/2000/svg';
@@ -136,6 +144,14 @@ document.ondragover=e=>e.preventDefault();document.ondrop=e=>{e.preventDefault()
 $('#paste').onclick=()=>editor('','');
 $('#publish').onclick=()=>{const c=$('#code').value;if(!c.trim())return;$('#codedlg').close();send([new File([c],editing||'index.html')])};
 $('#fdel').onclick=()=>{if(!confirm(t('askfile')))return;$('#codedlg').close();send([],editing)};
+/* delete files */
+const boxes=()=>[...document.querySelectorAll('#rmlist input')],count=()=>{const n=boxes().filter(c=>c.checked).length;$('#rmgo').disabled=!n;$('#rmgo').textContent=t('remove')+(n?' ('+n+')':'');$('#rmall').checked=!!n&&n===boxes().length};
+$('#rmf').onclick=async()=>{if(!current)return;const id=current;try{const f=(await api('GET',id+'&meta=files')).j||{};
+ $('#rmlist').replaceChildren(...Object.keys(f).sort().map(n=>{const l=el('label'),c=el('input');l.className='pickrow';c.type='checkbox';c.value=n;c.onchange=count;const b=el('bdi',n);b.dir='ltr';l.append(c,b);return l}));
+ if(!boxes().length)$('#rmlist').textContent=t('nofiles');$('#rmdlg').dataset.id=id;count();$('#rmdlg').showModal()}catch(e){say(e.message)}};
+$('#rmall').onchange=e=>{boxes().forEach(c=>c.checked=e.target.checked);count()};
+$('#rmgo').onclick=()=>{const names=boxes().filter(c=>c.checked).map(c=>c.value);if(!names.length||!confirm(t('asksel')+' '+names.length))return;$('#rmdlg').close();
+ act(()=>api('PATCH',$('#rmdlg').dataset.id,JSON.stringify({files:Object.fromEntries(names.map(n=>[n,null]))})),t('deleted'))};
 /* site actions */
 const act=async(fn,done)=>{try{await fn();await reload();say(done)}catch(e){say(e.message)}};
 const toClip=v=>navigator.clipboard.writeText(v).then(()=>say(t('copied')),()=>say(v));
